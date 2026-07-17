@@ -1,0 +1,40 @@
+{
+  "titulo": "Los Tres Cerditos",
+  "fragmentos": [
+    {
+      "id": 1,
+      "texto": "Había una vez tres cerditos que decidieron construirse sus propias casas. El primero era muy perezoso y quería terminar rápido.",
+      "pregunta": "¿Cuántos cerditos había?",
+      "respuesta_esperada": "tres",
+      "pista": "Contá los cerditos de la historia..."
+    },
+    {
+      "id": 2,
+      "texto": "El cerdito más pequeño hizo su casa de paja, porque era lo más fácil y rápido. El del medio hizo su casa de madera.",
+      "pregunta": "¿De qué hizo la casa el cerdito más pequeño?",
+      "respuesta_esperada": "de paja",
+      "pista": "Era un material liviano que se encuentra en el campo..."
+    },
+    {
+      "id": 3,
+      "texto": "El cerdito mayor trabajó mucho para hacer su casa de ladrillos. Era fuerte y resistente. Sus hermanos se reían de él por trabajar tanto.",
+      "pregunta": "¿De qué material hizo la casa el cerdito mayor?",
+      "respuesta_esperada": "de ladrillos",
+      "pista": "Era un material duro y resistente, con el que se hacen las paredes de las casas..."
+    },
+    {
+      "id": 4,
+      "texto": "Un día llegó el lobo hambriento. Sopló y sopló la casa de paja y la derribó. El cerdito pequeño corrió a la casa de madera de su hermano.",
+      "pregunta": "¿Qué pasó con la casa de paja cuando el lobo sopló?",
+      "respuesta_esperada": "se derribó",
+      "pista": "El lobo sopló muy fuerte..."
+    },
+    {
+      "id": 5,
+      "texto": "El lobo también derribó la casa de madera soplando. Los dos cerditos corrieron a la casa de ladrillos. El lobo sopló y sopló pero no pudo derribarla. Nunca más molestó a los cerditos.",
+      "pregunta": "¿Por qué no pudo derribar el lobo la casa de ladrillos?",
+      "respuesta_esperada": "porque era muy fuerte",
+      "pista": "El cerdito mayor usó un material muy resistente..."
+    }
+  ]
+}

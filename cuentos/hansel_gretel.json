@@ -1,0 +1,40 @@
+{
+  "titulo": "Hansel y Gretel",
+  "fragmentos": [
+    {
+      "id": 1,
+      "texto": "Hansel y Gretel eran dos hermanos que vivían con su papá y su madrastra en una casita cerca del bosque. La familia era muy pobre y no tenía suficiente comida.",
+      "pregunta": "¿Cómo se llamaban los dos hermanos?",
+      "respuesta_esperada": "Hansel y Gretel",
+      "pista": "Era un nombre de niño y otro de niña..."
+    },
+    {
+      "id": 2,
+      "texto": "La madrastra convenció al papá de abandonar a los niños en el bosque. Hansel escuchó el plan y salió a juntar piedritas blancas que brillaban con la luz de la luna.",
+      "pregunta": "¿Qué juntó Hansel para encontrar el camino de vuelta?",
+      "respuesta_esperada": "piedritas blancas",
+      "pista": "Eran objetos pequeños que brillaban con la luna..."
+    },
+    {
+      "id": 3,
+      "texto": "Al día siguiente los llevaron al bosque. Hansel fue dejando caer las piedritas. Cuando quedaron solos, siguieron las piedritas iluminadas por la luna y regresaron a su casa.",
+      "pregunta": "¿Cómo lograron volver los niños a su casa?",
+      "respuesta_esperada": "siguiendo las piedritas",
+      "pista": "Habían dejado un camino marcado..."
+    },
+    {
+      "id": 4,
+      "texto": "Otra vez los llevaron al bosque, pero esta vez Hansel usó migas de pan. Las migas se las comieron los pájaros y los niños se perdieron. Caminando, encontraron una casita hecha de pan de jengibre y caramelos.",
+      "pregunta": "¿De qué estaba hecha la casita que encontraron en el bosque?",
+      "respuesta_esperada": "de pan de jengibre y caramelos",
+      "pista": "Era dulce y se podía comer..."
+    },
+    {
+      "id": 5,
+      "texto": "En la casita vivía una bruja que atrapó a Hansel y quería cocinarlo. Pero Gretel empujó a la bruja al horno y liberó a su hermano. Encontraron un tesoro y volvieron a su casa, donde vivieron felices con su papá.",
+      "pregunta": "¿Quién vivía en la casita de dulces?",
+      "respuesta_esperada": "una bruja",
+      "pista": "Era una mujer mala que hacía magia..."
+    }
+  ]
+}

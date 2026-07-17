@@ -1,0 +1,19 @@
+{
+  "nombre": "sofia",
+  "grupo": "B",
+  "actividades_completadas": [
+    "t_tortuga_02"
+  ],
+  "historial_qa": [
+    {
+      "actividad_id": "t_tortuga_02",
+      "letra_foco": "T",
+      "palabra": "tortuga",
+      "pregunta": "¿Qué letra va al principio del nombre de este animal?",
+      "respuesta_nino": "t",
+      "resultado": "CORRECTO",
+      "intentos_fallidos": 0
+    }
+  ],
+  "ultima_sesion": "2026-07-08T08:13:41.190057"
+}

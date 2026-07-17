@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Robi</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   ROBI — Pantalla del chico (versión mejorada).
+   Frontend vanilla. Sin framework. Sin assets externos.
+
+   Objetivos de esta versión:
+   - Optimizada para notebook 16:9 (1366×768 típico de aula).
+   - Pulido estético: sombras suaves, gradientes sutiles, micro-animaciones.
+   - Feedback infantil enriquecido: confeti, ondas de sonido, celebraciones.
+   - Mantiene paleta original de 6 colores vivos y la lógica de modos.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Paleta viva base (sin cambios) */
+  --robi-azul:     #4ECDC4;
+  --robi-violeta:  #A06CD5;
+  --robi-amarillo: #FFD23F;
+  --robi-naranja:  #FF9F1C;
+  --robi-rosa:     #FF6B6B;
+  --robi-verde:    #06D6A0;
+
+  /* Texto */
+  --tinta:         #2D1B69;
+  --tinta-clarita: #5B4B8A;
+  --blanco:        #FFFFFF;
+
+  /* Estados de Robi (sobrescritos por modo desde JS) */
+  --fondo:  var(--robi-azul);
+  --acento: var(--robi-violeta);
+
+  /* Tipografía gigante para notebook en aula (visible a 1-2m) */
+  --tam-palabra:     clamp(60px, 9vw, 150px);
+  --tam-letra-foco:  clamp(80px, 13vw, 200px);
+
+  /* Tamaños de cara e imagen optimizados para 16:9 */
+  --tam-cara:    clamp(110px, 14vw, 180px);
+  --tam-imagen:  clamp(140px, 19vw, 240px);
+
+  /* Sombras suaves (sistema unificado) */
+  --sombra-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --sombra-md: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --sombra-lg: 0 18px 50px rgba(0, 0, 0, 0.20);
+  --sombra-xl: 0 24px 70px rgba(0, 0, 0, 0.25);
+
+  /* Curvas */
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 32px;
+  --r-xl: 48px;
+
+  /* Transiciones */
+  --t-rapida: 0.15s ease;
+  --t-media:  0.3s ease;
+  --t-lenta:  0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: "Comic Neue", "Comic Sans MS", "Nunito", system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+  transition: background var(--t-lenta);
+}
+
+/* ═════ Escenario principal — layout 16:9 horizontal ═════ */
+.escenario {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  padding: clamp(8px, 1.5vw, 20px);
+  gap: clamp(8px, 1.2vw, 16px);
+}
+
+/* Barra de progreso superior — "Actividad 2 de 5" */
+.barra-progreso {
+  width: min(100%, 1100px);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 18px);
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--sombra-sm);
+  font-weight: 800;
+  color: var(--tinta);
+  font-size: clamp(14px, 1.6vw, 20px);
+}
+
+.barra-progreso .puntos {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+}
+
+.barra-progreso .punto {
+  width: clamp(10px, 1.2vw, 16px);
+  height: clamp(10px, 1.2vw, 16px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid rgba(45, 27, 105, 0.4);
+  transition: background var(--t-media), transform var(--t-media);
+}
+
+.barra-progreso .punto.completada {
+  background: var(--robi-verde);
+  border-color: var(--tinta);
+  transform: scale(1.1);
+  animation: punto-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.barra-progreso .punto.actual {
+  background: var(--robi-amarillo);
+  border-color: var(--tinta);
+  transform: scale(1.25);
+  animation: punto-actual 1.4s ease-in-out infinite;
+}
+
+@keyframes punto-pop {
+  0%   { transform: scale(0.3); }
+  60%  { transform: scale(1.4); }
+  100% { transform: scale(1.1); }
+}
+
+@keyframes punto-actual {
+  0%, 100% { transform: scale(1.25); box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.7); }
+  50%      { transform: scale(1.35); box-shadow: 0 0 0 8px rgba(255, 210, 63, 0); }
+}
+
+.tarjeta {
+  width: min(100%, 1200px);
+  height: min(100%, 660px);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--r-xl);
+  border: 4px solid rgba(255, 255, 255, 0.65);
+  box-shadow: var(--sombra-xl), inset 0 0 0 6px rgba(255, 255, 255, 0.18);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(8px, 1.4vh, 18px);
+  padding: clamp(20px, 2.5vw, 36px);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--t-media), box-shadow var(--t-media);
+}
+
+/* Halo de color detrás de la tarjeta según modo (más sutil que el fondo) */
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(circle at 50% 40%, var(--acento) 0%, transparent 60%);
+  opacity: 0.12;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity var(--t-lenta);
+}
+
+/* ═════ Cara de Robi (SVG inline) ═════ */
+.robi-cara {
+  width: var(--tam-cara);
+  height: var(--tam-cara);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.22));
+  animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.robi-cara .cuerpo     { fill: var(--blanco); }
+.robi-cara .oreja      { fill: var(--acento); transition: fill var(--t-lenta); }
+.robi-cara .antena     { stroke: var(--tinta); stroke-width: 4; fill: none; stroke-linecap: round; }
+.robi-cara .antena-tip { fill: var(--robi-amarillo); animation: parpadeo-antena 2s ease-in-out infinite; }
+
+@keyframes parpadeo-antena {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px var(--robi-amarillo)); }
+  50%      { opacity: 0.6; filter: drop-shadow(0 0 12px var(--robi-amarillo)); }
+}
+
+.robi-cara .ojo-blanco { fill: var(--blanco); stroke: var(--tinta); stroke-width: 3; }
+.robi-cara .ojo-pupila { fill: var(--tinta); }
+.robi-cara .mejilla    { fill: var(--robi-rosa); opacity: 0.55; }
+.robi-cara .boca       { fill: none; stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; }
+
+/* Parpadeo natural de Robi cada ~5s (overlay sobre los ojos existentes) */
+.robi-cara .parpado {
+  fill: var(--robi-azul);
+  opacity: 0;
+  animation: parpadeo 5s infinite;
+}
+@keyframes parpadeo {
+  0%, 92%, 100% { opacity: 0; }
+  94%, 96%      { opacity: 1; }
+}
+
+/* ═════ Zona central (cambia por modo) ═════ */
+.zona-central {
+  display: grid;
+  place-items: center;
+  gap: clamp(10px, 1.8vh, 22px);
+  width: 100%;
+  /* Animación de entrada suave cuando cambia el contenido */
+  animation: zona-fade 0.4s ease-out;
+}
+
+@keyframes zona-fade {
+  0%   { opacity: 0;   transform: translateY(8px); }
+  100% { opacity: 1;   transform: translateY(0);   }
+}
+
+/* Re-disparar la animación en cada cambio de contenido */
+.zona-central.cambiando {
+  animation: zona-fade 0.4s ease-out;
+}
+
+.imagen-palabra {
+  width: var(--tam-imagen);
+  height: var(--tam-imagen);
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--sombra-md);
+  object-fit: cover;
+  background: var(--blanco);
+  animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* Palabra con casillero vacío destacado */
+.palabra {
+  font-size: var(--tam-palabra);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 0.4vw, 8px);
+  color: var(--tinta);
+  text-shadow: 0 4px 0 rgba(255, 255, 255, 0.55);
+  line-height: 1;
+  max-width: 100%;
+  overflow: visible;
+}
+
+/* Clases escalonadas por longitud de palabra */
+.palabra--corta      { font-size: clamp(60px, 12vw, 150px); }  /* ≤5 letras */
+.palabra--media      { font-size: clamp(50px, 10vw, 125px); }  /* 6-7 letras */
+.palabra--larga      { font-size: clamp(42px,  8vw, 105px); }  /* 8-9 letras */
+.palabra--muy-larga  { font-size: clamp(34px,  7vw,  85px); }  /* ≥10 letras */
+
+.letra {
+  display: inline-block;
+  min-width: 0.7em;
+  text-align: center;
+}
+
+.letra.casillero {
+  width: 1.1em;
+  height: 1.2em;
+  line-height: 1.2em;
+  background: rgba(255, 255, 255, 0.92);
+  border: 6px dashed var(--tinta);
+  border-radius: 16px;
+  color: transparent;
+  position: relative;
+  animation: pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1);    background: rgba(255, 255, 255, 0.92); }
+  50%      { transform: scale(1.08); background: var(--robi-amarillo); }
+}
+
+.letra.revelada {
+  color: var(--robi-rosa);
+  background: var(--robi-amarillo);
+  border: 6px solid var(--robi-rosa);
+  border-radius: 16px;
+  padding: 0 0.1em;
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.3); }
+  60%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Letra foco gigante (modo REVELAR) */
+.letra-foco-grande {
+  font-size: var(--tam-letra-foco);
+  font-weight: 900;
+  color: var(--robi-rosa);
+  background: var(--robi-amarillo);
+  padding: 0.05em 0.25em;
+  border-radius: 24px;
+  border: 8px solid var(--robi-rosa);
+  display: inline-block;
+  animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: var(--sombra-md);
+}
+
+/* Pista (texto de ayuda) */
+.pista {
+  font-size: clamp(20px, 2.6vw, 32px);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 12px 26px;
+  border-radius: var(--r-md);
+  color: var(--tinta);
+  max-width: 85%;
+  text-align: center;
+  box-shadow: var(--sombra-sm);
+  position: relative;
+  animation: pulso-pista 2.4s ease-in-out infinite;
+}
+
+.pista::before {
+  content: "💡";
+  margin-right: 10px;
+  font-size: 1em;
+}
+
+@keyframes pulso-pista {
+  0%, 100% { transform: scale(1);    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+  50%      { transform: scale(1.03); box-shadow: 0 6px 18px rgba(255, 210, 63, 0.45); }
+}
+
+/* ═════ Tag de modo (banner inferior) ═════ */
+.modo-tag {
+  position: absolute;
+  bottom: clamp(12px, 2vh, 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 6px 22px;
+  border-radius: 999px;
+  font-size: clamp(12px, 1.4vw, 18px);
+  font-weight: 800;
+  color: var(--tinta-clarita);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  box-shadow: var(--sombra-sm);
+}
+
+/* ═════ MODOS — cada uno con su fondo y aura visual ═════ */
+body.modo-PRESENTAR { --fondo: var(--robi-azul);    --acento: var(--robi-violeta); }
+body.modo-PREGUNTAR { --fondo: #38B6FF;             --acento: var(--robi-violeta); }
+body.modo-ALENTAR   { --fondo: var(--robi-amarillo); --acento: var(--robi-naranja); }
+body.modo-AYUDAR    { --fondo: var(--robi-verde);   --acento: var(--robi-azul);    }
+body.modo-REVELAR   { --fondo: var(--robi-rosa);    --acento: var(--robi-violeta); }
+body.modo-FINALIZAR {
+  --fondo: var(--robi-violeta);
+  --acento: var(--robi-amarillo);
+  background: linear-gradient(135deg, var(--robi-rosa), var(--robi-violeta), var(--robi-azul));
+  background-size: 200% 200%;
+  animation: rainbow 6s ease infinite;
+}
+
+@keyframes rainbow {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ALENTAR: lluvia de confeti multicapa */
+body.modo-ALENTAR::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 10%  10%, var(--robi-rosa)     0 8px, transparent 9px),
+    radial-gradient(circle at 80%  20%, var(--robi-azul)     0 8px, transparent 9px),
+    radial-gradient(circle at 30%  60%, var(--robi-verde)    0 8px, transparent 9px),
+    radial-gradient(circle at 70%  80%, var(--robi-violeta)  0 8px, transparent 9px),
+    radial-gradient(circle at 50%  30%, var(--robi-naranja)  0 8px, transparent 9px),
+    radial-gradient(circle at 20%  85%, var(--robi-amarillo) 0 8px, transparent 9px),
+    radial-gradient(circle at 90%  55%, var(--robi-rosa)     0 6px, transparent 7px),
+    radial-gradient(circle at 5%   50%, var(--robi-azul)     0 6px, transparent 7px);
+  animation: confetti 1.4s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes confetti {
+  0%   { transform: translateY(-20px); opacity: 0.5; }
+  50%  { transform: translateY(20px);  opacity: 1;   }
+  100% { transform: translateY(-20px); opacity: 0.5; }
+}
+
+/* ALENTAR: la tarjeta hace un bounce suave de celebración */
+body.modo-ALENTAR .tarjeta {
+  animation: celebracion 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes celebracion {
+  0%   { transform: scale(1);    }
+  30%  { transform: scale(1.04); }
+  60%  { transform: scale(0.98); }
+  100% { transform: scale(1);    }
+}
+
+/* ALENTAR: "¡Muy bien!" con bounce */
+body.modo-ALENTAR .zona-central > * {
+  animation: salto 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes salto {
+  0%   { transform: scale(0.4) translateY(40px); opacity: 0;   }
+  60%  { transform: scale(1.15) translateY(-10px); opacity: 1; }
+  100% { transform: scale(1) translateY(0);       opacity: 1;  }
+}
+
+/* AYUDAR: respiración suave de la tarjeta */
+body.modo-AYUDAR .tarjeta {
+  animation: respirar 3s ease-in-out infinite;
+}
+
+@keyframes respirar {
+  0%, 100% { transform: scale(1);      }
+  50%      { transform: scale(1.015);  }
+}
+
+/* REVELAR: destello dramático al entrar */
+body.modo-REVELAR .tarjeta {
+  animation: destello 1s ease-out;
+}
+
+@keyframes destello {
+  0%   { box-shadow: 0 0 0 0   rgba(255, 210, 63, 0.95), var(--sombra-xl); }
+  60%  { box-shadow: 0 0 0 60px rgba(255, 210, 63, 0.20), var(--sombra-xl); }
+  100% { box-shadow: 0 0 0 80px rgba(255, 210, 63, 0),    var(--sombra-xl); }
+}
+
+/* FINALIZAR: manto de estrellas en el fondo */
+body.modo-FINALIZAR::after {
+  content: "★ ✦ ★ ✧ ★ ✦ ★ ✧ ★ ✦ ★ ✧ ★ ✦ ★ ✧ ★ ✦ ★ ✦ ★ ✧ ★ ✦ ★ ✧ ★ ✦ ★ ✧ ★";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+  color: rgba(255, 255, 255, 0.20);
+  font-size: 32px;
+  letter-spacing: 10px;
+  word-break: break-all;
+  overflow: hidden;
+  z-index: 0;
+  animation: estrellas-girando 12s linear infinite;
+}
+
+@keyframes estrellas-girando {
+  0%   { transform: translateY(0);    }
+  100% { transform: translateY(-50px); }
+}
+
+/* FINALIZAR: la cara de Robi hace un giro festivo */
+body.modo-FINALIZAR .robi-cara {
+  animation: flotar 4s ease-in-out infinite, giro-festivo 2s ease-in-out;
+}
+
+@keyframes giro-festivo {
+  0%, 100% { transform: rotate(0deg);  }
+  25%      { transform: rotate(-8deg); }
+  75%      { transform: rotate(8deg);  }
+}
+
+/* ═════ Burbuja de diálogo — lo que Robi está diciendo ═════ */
+.robi-burbuja {
+  display: block; /* siempre block pero con opacity 0 para transición suave */
+  background: var(--blanco);
+  color: var(--tinta);
+  font-size: clamp(20px, 2.6vw, 32px);
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 24px;
+  border: 4px solid var(--tinta);
+  box-shadow: var(--sombra-md);
+  max-width: 80%;
+  text-align: center;
+  position: relative;
+  line-height: 1.3;
+  /* Oculta por defecto, aparece con transición */
+  opacity: 0;
+  transform: scale(0.85) translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-height: 0;
+  margin-top: 0;
+  overflow: visible;
+}
+
+/* Colita de la burbuja (triángulo apuntando hacia arriba, a la cara de Robi) */
+.robi-burbuja::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 14px solid var(--tinta);
+}
+
+.robi-burbuja::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid var(--blanco);
+}
+
+/* Solo se muestra cuando hay texto para decir */
+body.robi-hablando .robi-burbuja {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  max-height: 200px;
+  margin-top: 8px;
+}
+
+/* Cuando Robi está hablando, la cara hace un sutil "movimiento de boca" */
+body.robi-hablando .robi-cara #boca {
+  animation: boca-habla 0.35s ease-in-out infinite;
+  transform-origin: 120px 180px;
+}
+
+@keyframes boca-habla {
+  0%, 100% { transform: scaleY(1);   }
+  50%      { transform: scaleY(0.6); }
+}
+
+/* ═════ Indicador de escucha — ondas de sonido ═════ */
+.escuchando-badge {
+  display: none;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--tinta);
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 800;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 3px solid var(--tinta);
+  box-shadow: var(--sombra-sm);
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+  order: 0;
+  margin-top: -4px;
+  animation: badge-pulso 1.4s ease-in-out infinite;
+}
+
+@keyframes badge-pulso {
+  0%, 100% { transform: scale(1);    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10); }
+  50%      { transform: scale(1.05); box-shadow: 0 6px 18px rgba(78, 205, 196, 0.55); }
+}
+
+body.escuchando .escuchando-badge {
+  display: flex;
+}
+
+/* Ondas de sonido (3 barras animadas tipo ecualizador) */
+.mic-icon {
+  display: inline-flex;
+  align-items: end;
+  gap: 3px;
+  height: 1.3em;
+}
+
+.mic-icon span {
+  display: inline-block;
+  width: 4px;
+  background: var(--robi-azul);
+  border-radius: 2px;
+  animation: ondas 0.9s ease-in-out infinite;
+}
+
+.mic-icon span:nth-child(1) { height: 60%; animation-delay: 0s;    }
+.mic-icon span:nth-child(2) { height: 100%; animation-delay: 0.15s; }
+.mic-icon span:nth-child(3) { height: 75%; animation-delay: 0.3s;  }
+.mic-icon span:nth-child(4) { height: 50%; animation-delay: 0.45s; }
+
+@keyframes ondas {
+  0%, 100% { transform: scaleY(0.5); }
+  50%      { transform: scaleY(1);   }
+}
+
+/* ═════ Panel DEMO (oculto, tecla D) ═════ */
+.panel-demo {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: 280px;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.demo-visible .panel-demo { display: block; }
+
+.panel-demo h3 {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.panel-demo button {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #4ECDC4;
+  color: #002;
+  font-family: monospace;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background var(--t-rapida);
+}
+
+.panel-demo button:hover { background: #FFD23F; }
+
+.panel-demo input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.panel-demo .estado-mini {
+  margin-top: 8px;
+  font-size: 10px;
+  opacity: 0.6;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 6px;
+}
+
+/* ═════ Pantalla de bienvenida (ingreso de nombre) ═════ */
+.pantalla-bienvenida {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, var(--robi-azul) 0%, var(--robi-violeta) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 40px);
+  z-index: 100;
+  transition: opacity var(--t-media);
+}
+
+.pantalla-bienvenida.oculta {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Cara de Robi en la bienvenida (más grande).
+   IMPORTANTE: hereda los mismos estilos que .robi-cara para que el cuerpo,
+   orejas, ojos y boca se pinten correctamente. */
+.pantalla-bienvenida .robi-cara-bienvenida,
+.pantalla-bienvenida .robi-cara {
+  width: clamp(180px, 22vw, 280px);
+  height: clamp(180px, 22vw, 280px);
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.25));
+  animation: flotar 4s ease-in-out infinite;
+}
+
+/* Asegurar que los hijos del SVG de bienvenida también heredan los fill/stroke */
+.robi-cara-bienvenida .cuerpo     { fill: var(--blanco); }
+.robi-cara-bienvenida .oreja      { fill: var(--acento); }
+.robi-cara-bienvenida .antena     { stroke: var(--tinta); stroke-width: 4; fill: none; stroke-linecap: round; }
+.robi-cara-bienvenida .antena-tip { fill: var(--robi-amarillo); }
+.robi-cara-bienvenida .ojo-blanco { fill: var(--blanco); stroke: var(--tinta); stroke-width: 3; }
+.robi-cara-bienvenida .ojo-pupila { fill: var(--tinta); }
+.robi-cara-bienvenida .mejilla    { fill: var(--robi-rosa); opacity: 0.55; }
+.robi-cara-bienvenida .boca       { fill: none; stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; }
+
+.bienvenida-titulo {
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 900;
+  color: var(--blanco);
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.18), 0 0 30px rgba(255, 255, 255, 0.3);
+  text-align: center;
+  animation: titulo-entrada 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes titulo-entrada {
+  0%   { transform: scale(0.5) translateY(-40px); opacity: 0; }
+  100% { transform: scale(1) translateY(0);      opacity: 1; }
+}
+
+.bienvenida-subtitulo {
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 700;
+  color: var(--blanco);
+  opacity: 0.92;
+  text-align: center;
+}
+
+.bienvenida-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(90%, 460px);
+}
+
+.bienvenida-input {
+  width: 100%;
+  padding: clamp(14px, 2vw, 20px) clamp(18px, 3vw, 28px);
+  font-size: clamp(22px, 3.5vw, 38px);
+  font-family: inherit;
+  font-weight: 800;
+  border: 5px solid var(--tinta);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--tinta);
+  text-align: center;
+  outline: none;
+  transition: box-shadow var(--t-rapida), transform var(--t-rapida);
+}
+
+.bienvenida-input:focus {
+  box-shadow: 0 0 0 8px rgba(255, 210, 63, 0.45);
+  transform: scale(1.02);
+}
+
+.bienvenida-boton {
+  width: 100%;
+  padding: clamp(14px, 2vw, 20px);
+  font-size: clamp(22px, 3vw, 36px);
+  font-family: inherit;
+  font-weight: 900;
+  background: var(--tinta);
+  color: var(--blanco);
+  border: none;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: transform var(--t-rapida), background var(--t-rapida), box-shadow var(--t-rapida);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.bienvenida-boton:hover {
+  background: var(--robi-violeta);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+.bienvenida-boton:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ═════ Modo texto: campo de respuesta web ═════ */
+body.modo-texto-activo {
+  --tam-cara:    clamp(80px, 10vw, 130px);
+  --tam-imagen:  clamp(100px, 14vw, 180px);
+  --tam-palabra: clamp(48px, 8vw, 110px);
+}
+
+body.modo-texto-activo .tarjeta {
+  gap: clamp(4px, 1vh, 10px);
+  overflow: visible;
+}
+
+body.modo-texto-activo .zona-central {
+  overflow: visible;
+  width: 95%;
+}
+
+body.modo-texto-activo .modo-tag { display: none; }
+
+body.modo-texto-activo .palabra--corta      { font-size: clamp(48px, 9vw, 110px); }
+body.modo-texto-activo .palabra--media      { font-size: clamp(40px, 7vw, 90px);  }
+body.modo-texto-activo .palabra--larga      { font-size: clamp(32px, 6vw, 75px);  }
+body.modo-texto-activo .palabra--muy-larga  { font-size: clamp(26px, 5vw, 60px);  }
+
+.texto-respuesta {
+  display: flex;
+  width: min(88%, 420px);
+  background: rgba(255, 255, 255, 0.96);
+  border: 4px solid var(--tinta);
+  border-radius: 999px;
+  padding: 6px 6px 6px 22px;
+  gap: 8px;
+  align-items: center;
+  box-shadow: var(--sombra-md);
+}
+
+.texto-respuesta input {
+  flex: 1;
+  font-size: clamp(20px, 2.6vw, 30px);
+  font-family: inherit;
+  font-weight: 800;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--tinta);
+  text-align: center;
+  min-width: 0;
+}
+
+/* Placeholder más claro */
+.texto-respuesta input::placeholder {
+  color: var(--tinta-clarita);
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+/* Cuando Robi está hablando, el input se atenúa y queda deshabilitado
+   visualmente — el niño entiende que tiene que esperar */
+body.robi-hablando .texto-respuesta {
+  opacity: 0.45;
+  pointer-events: none;
+  filter: grayscale(0.5);
+  transition: opacity var(--t-media), filter var(--t-media);
+}
+
+body.robi-hablando .texto-respuesta input::placeholder {
+  color: var(--tinta-clarita);
+}
+
+.texto-respuesta button {
+  background: var(--tinta);
+  color: var(--blanco);
+  border: none;
+  border-radius: 999px;
+  width: clamp(44px, 6vw, 54px);
+  height: clamp(44px, 6vw, 54px);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-family: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--t-rapida), transform var(--t-rapida);
+}
+
+.texto-respuesta button:hover {
+  background: var(--robi-violeta);
+  transform: scale(1.08);
+}
+
+.btn-mic {
+  background: var(--robi-azul) !important;
+  font-size: clamp(22px, 3.5vw, 32px) !important;
+  transition: background var(--t-rapida), transform var(--t-rapida);
+}
+
+.btn-mic:hover { transform: scale(1.12); }
+
+/* ═════ Media query — tablets y celulares ═════ */
+@media (max-width: 900px) {
+  :root {
+    --tam-palabra:    clamp(48px, 14vw, 110px);
+    --tam-letra-foco: clamp(60px, 18vw, 140px);
+    --tam-cara:       clamp(100px, 22vw, 170px);
+    --tam-imagen:     clamp(130px, 35vw, 200px);
+  }
+
+  .tarjeta {
+    border-radius: 28px;
+    border-width: 3px;
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .palabra--corta      { font-size: clamp(48px, 14vw, 100px); }
+  .palabra--media      { font-size: clamp(38px, 11vw, 78px);  }
+  .palabra--larga      { font-size: clamp(30px,  9vw, 60px);  }
+  .palabra--muy-larga  { font-size: clamp(22px,  7vw, 38px);  }
+}
+</style>
+</head>
+<body class="modo-PRESENTAR">
+
+<!-- ═════ Pantalla de bienvenida (ingreso de nombre) ═════ -->
+<div class="pantalla-bienvenida" id="pantalla-bienvenida">
+  <!-- Cara de Robi grande en la bienvenida -->
+  <svg class="robi-cara-bienvenida" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line class="antena" x1="120" y1="20" x2="120" y2="55" />
+    <circle class="antena-tip" cx="120" cy="18" r="8" />
+    <rect class="cuerpo" x="40" y="50" width="160" height="160" rx="50" ry="50" />
+    <circle class="oreja" cx="40" cy="120" r="14" />
+    <circle class="oreja" cx="200" cy="120" r="14" />
+    <circle class="mejilla" cx="65" cy="160" r="14" />
+    <circle class="mejilla" cx="175" cy="160" r="14" />
+    <circle class="ojo-blanco" cx="95" cy="120" r="22" />
+    <circle class="ojo-pupila" cx="95" cy="120" r="9" />
+    <circle class="ojo-blanco" cx="145" cy="120" r="22" />
+    <circle class="ojo-pupila" cx="145" cy="120" r="9" />
+    <path class="boca" d="M 90 170 Q 120 205 150 170" />
+  </svg>
+  <div class="bienvenida-titulo">¡Hola! Soy ROBI</div>
+  <div class="bienvenida-subtitulo">¿Cómo te llamás?</div>
+  <form class="bienvenida-form" id="form-nombre" onsubmit="enviarNombre(event)">
+    <input
+      class="bienvenida-input"
+      id="input-nombre"
+      type="text"
+      placeholder="Tu nombre..."
+      autocomplete="off"
+      autofocus
+      maxlength="30"
+    />
+    <button class="bienvenida-boton" type="submit">¡Empezar!</button>
+  </form>
+</div>
+
+<!-- ═════ Escenario principal ═════ -->
+<div class="escenario">
+
+  <!-- Barra de progreso superior — "Actividad X de N" + puntos -->
+  <div class="barra-progreso" id="barra-progreso">
+    <span id="progreso-texto">Actividad 1 de 5</span>
+    <div class="puntos" id="progreso-puntos"></div>
+  </div>
+
+  <div class="tarjeta">
+
+    <!-- Cara de Robi (SVG inline) -->
+    <svg class="robi-cara" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Antena -->
+      <line class="antena" x1="120" y1="20" x2="120" y2="55" />
+      <circle class="antena-tip" cx="120" cy="18" r="8" />
+      <!-- Cuerpo/cabeza -->
+      <rect class="cuerpo" x="40" y="50" width="160" height="160" rx="50" ry="50" />
+      <!-- Orejas -->
+      <circle class="oreja" cx="40" cy="120" r="14" />
+      <circle class="oreja" cx="200" cy="120" r="14" />
+      <!-- Mejillas -->
+      <circle class="mejilla" cx="65" cy="160" r="14" />
+      <circle class="mejilla" cx="175" cy="160" r="14" />
+      <!-- Ojos (se reescriben por modo desde JS) -->
+      <g id="ojo-izq">
+        <circle class="ojo-blanco" cx="95" cy="120" r="22" />
+        <circle class="ojo-pupila" cx="95" cy="120" r="9" />
+      </g>
+      <g id="ojo-der">
+        <circle class="ojo-blanco" cx="145" cy="120" r="22" />
+        <circle class="ojo-pupila" cx="145" cy="120" r="9" />
+      </g>
+      <!-- Boca (se reescribe por modo desde JS) -->
+      <path id="boca" class="boca" d="M 95 175 Q 120 190 145 175" />
+    </svg>
+
+    <!-- Burbuja de diálogo — lo que Robi está diciendo ahora -->
+    <div class="robi-burbuja" id="robi-burbuja"></div>
+
+    <!-- Indicador de escucha -->
+    <div class="escuchando-badge" id="escuchando-badge">
+      <span class="mic-icon"><span></span><span></span><span></span><span></span></span>
+      ¡Hablá ahora!
+    </div>
+
+    <!-- Zona central — cambia por modo -->
+    <div class="zona-central" id="zona-central">
+      <!-- JS la rellena -->
+    </div>
+
+    <!-- Tag de modo -->
+    <div class="modo-tag" id="modo-tag">PRESENTAR</div>
+  </div>
+</div>
+
+<!-- ═════ Panel DEMO (oculto, tecla D) ═════ -->
+<div class="panel-demo" id="panel-demo">
+  <h3>Panel Demo (tecla D)</h3>
+  <input type="text" id="demo-respuesta" placeholder="respuesta del chico" />
+  <button onclick="demoResponder()">→ evaluar respuesta</button>
+  <button onclick="demoAvanzar()">→ avanzar actividad</button>
+  <button onclick="demoReiniciar()">→ reiniciar sesión</button>
+  <hr style="margin:8px 0;border-color:rgba(255,255,255,0.2)">
+  <h3>Saltar a modo (inspección)</h3>
+  <button onclick="demoSetModo('PRESENTAR')">PRESENTAR</button>
+  <button onclick="demoSetModo('PREGUNTAR')">PREGUNTAR</button>
+  <button onclick="demoSetModo('ALENTAR')">ALENTAR</button>
+  <button onclick="demoSetModo('AYUDAR')">AYUDAR</button>
+  <button onclick="demoSetModo('REVELAR')">REVELAR</button>
+  <button onclick="demoSetModo('FINALIZAR')">FINALIZAR</button>
+  <div class="estado-mini" id="estado-mini"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   Contrato de datos (documentado en robi_web.py y estado.py):
+   GET /api/estado → {
+     modo:               "PRESENTAR|PREGUNTAR|ALENTAR|AYUDAR|REVELAR|FINALIZAR",
+     letra_foco:         "L",
+     palabra:            "luna",
+     palabra_incompleta: "_una",
+     imagen:             "luna.png",
+     grupo:              "A|B|C",
+     pista:              "...",
+     escuchando:         true|false,
+     modo_texto:         true|false,
+     robi_dice:          "¡Hola! Soy ROBI",   // texto que Robi está diciendo ahora
+     // extras de depuración:
+     intentos_fallidos:  0,
+     max_intentos:       3,
+     actividad_id:       "l_luna_01",
+     total_actividades:  5,
+     actividad_idx:      0
+   }
+   El frontend solo lee. No decide nada.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const POLL_MS = 500;
+let estadoActual = null;
+let nombreNino = "";  // lo guardamos para personalizar el FINALIZAR
+
+/* ─── Polling del estado ─────────────────────────────────────────────────── */
+async function pollEstado() {
+  try {
+    const r = await fetch('/api/estado', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    // Ignorar mientras no haya sesión activa
+    if (data.modo === 'ESPERANDO') return;
+    if (JSON.stringify(data) !== JSON.stringify(estadoActual)) {
+      estadoActual = data;
+      render(data);
+    }
+  } catch (e) {
+    console.error('poll falló:', e);
+  }
+}
+
+/* ─── Render principal — despacha por modo ───────────────────────────────── */
+function render(e) {
+  const demoVisible = document.body.classList.contains('demo-visible');
+  const clases = ['modo-' + e.modo];
+  if (demoVisible) clases.push('demo-visible');
+  if (e.escuchando) clases.push('escuchando');
+  if (e.escuchando && e.modo_texto) clases.push('modo-texto-activo');
+  // Mantener modo-texto-activo en PREGUNTAR/AYUDAR aunque no esté escuchando aún
+  if (e.modo_texto) clases.push('modo-texto-activo');
+  // Si Robi está diciendo algo, agregar clase para mostrar la burbuja
+  if (e.robi_dice && e.robi_dice.trim()) clases.push('robi-hablando');
+  document.body.className = clases.join(' ');
+  document.getElementById('modo-tag').textContent = e.modo;
+
+  // Actualizar la burbuja de diálogo con lo que Robi está diciendo
+  const burbuja = document.getElementById('robi-burbuja');
+  if (burbuja) {
+    if (e.robi_dice && e.robi_dice.trim()) {
+      burbuja.textContent = e.robi_dice;
+    } else {
+      burbuja.textContent = '';
+    }
+  }
+
+  // Actualizar la barra de progreso
+  renderBarraProgreso(e);
+
+  // Enfocar el campo de texto automáticamente cuando aparece
+  if (e.escuchando && e.modo_texto) {
+    const inp = document.getElementById('input-respuesta-texto');
+    if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 50); }
+  }
+
+  renderCara(e.modo);
+  renderZonaCentral(e);
+  renderEstadoMini(e);
+}
+
+/* ─── Barra de progreso — "Actividad X de N" + puntos visuales ───────────── */
+function renderBarraProgreso(e) {
+  const texto = document.getElementById('progreso-texto');
+  const puntos = document.getElementById('progreso-puntos');
+  if (!texto || !puntos) return;
+
+  const total = e.total_actividades || 0;
+  // actividad_idx es 0-based; sumamos 1 para mostrar "Actividad 1"
+  // Si la actividad actual es None (idx >= total), mostramos el total
+  const actual = Math.min((e.actividad_idx ?? 0) + 1, total);
+
+  if (total === 0) {
+    texto.textContent = '';
+    puntos.innerHTML = '';
+    return;
+  }
+
+  texto.textContent = `Actividad ${actual} de ${total}`;
+
+  // Generar puntos: completadas (verde), actual (amarillo pulsante), futuras (gris)
+  // Consideramos "completadas" las anteriores al idx actual.
+  let html = '';
+  for (let i = 0; i < total; i++) {
+    let cls = 'punto';
+    if (i < (e.actividad_idx ?? 0)) cls += ' completada';
+    else if (i === (e.actividad_idx ?? 0)) cls += ' actual';
+    html += `<span class="${cls}"></span>`;
+  }
+  puntos.innerHTML = html;
+}
+
+/* ─── Cara de Robi: cambia ojos y boca por modo ──────────────────────────── */
+function renderCara(modo) {
+  const izq  = document.getElementById('ojo-izq');
+  const der  = document.getElementById('ojo-der');
+  const boca = document.getElementById('boca');
+
+  let ojos = `
+    <circle class="ojo-blanco" cx="95" cy="120" r="22" />
+    <circle class="ojo-pupila" cx="95" cy="120" r="9" />
+  `;
+  let ojosDer = `
+    <circle class="ojo-blanco" cx="145" cy="120" r="22" />
+    <circle class="ojo-pupila" cx="145" cy="120" r="9" />
+  `;
+  let bocaD = 'M 95 175 Q 120 190 145 175'; // sonrisa suave por defecto
+
+  switch (modo) {
+    case 'PRESENTAR':
+    case 'PREGUNTAR':
+      // Ojos redondos abiertos, atentos
+      bocaD = 'M 100 175 Q 120 185 140 175'; // boca neutra
+      break;
+
+    case 'ALENTAR':
+      // Ojos felices (arco hacia arriba) ^^
+      ojos = `
+        <path class="ojo-blanco" d="M 75 120 Q 95 100 115 120" fill="#FFF" stroke="#2D1B69" stroke-width="3"/>
+        <path class="ojo-pupila" d="M 82 120 Q 95 110 108 120" fill="none" stroke="#2D1B69" stroke-width="5" stroke-linecap="round"/>
+      `;
+      ojosDer = `
+        <path class="ojo-blanco" d="M 125 120 Q 145 100 165 120" fill="#FFF" stroke="#2D1B69" stroke-width="3"/>
+        <path class="ojo-pupila" d="M 132 120 Q 145 110 158 120" fill="none" stroke="#2D1B69" stroke-width="5" stroke-linecap="round"/>
+      `;
+      bocaD = 'M 90 170 Q 120 210 150 170'; // sonrisa enorme
+      break;
+
+    case 'AYUDAR':
+      // Ojos suaves (parcialmente cerrados), mirada amable
+      ojos = `
+        <ellipse class="ojo-blanco" cx="95" cy="120" rx="20" ry="14" />
+        <circle class="ojo-pupila" cx="95" cy="122" r="7" />
+      `;
+      ojosDer = `
+        <ellipse class="ojo-blanco" cx="145" cy="120" rx="20" ry="14" />
+        <circle class="ojo-pupila" cx="145" cy="122" r="7" />
+      `;
+      bocaD = 'M 100 175 Q 120 182 140 175'; // boca tranquila
+      break;
+
+    case 'REVELAR':
+      // Ojos muy abiertos, mirada de "mirá acá"
+      ojos = `
+        <circle class="ojo-blanco" cx="95" cy="120" r="26" />
+        <circle class="ojo-pupila" cx="95" cy="118" r="11" />
+        <circle cx="100" cy="113" r="3" fill="#FFF" />
+      `;
+      ojosDer = `
+        <circle class="ojo-blanco" cx="145" cy="120" r="26" />
+        <circle class="ojo-pupila" cx="145" cy="118" r="11" />
+        <circle cx="150" cy="113" r="3" fill="#FFF" />
+      `;
+      bocaD = 'M 100 175 Q 120 200 140 175'; // boca de "Oh"
+      break;
+
+    case 'FINALIZAR':
+      // Ojos con estrellitas
+      ojos = `
+        <circle class="ojo-blanco" cx="95" cy="120" r="22" />
+        <text x="95" y="128" font-size="28" text-anchor="middle" fill="#FFD23F">★</text>
+      `;
+      ojosDer = `
+        <circle class="ojo-blanco" cx="145" cy="120" r="22" />
+        <text x="145" y="128" font-size="28" text-anchor="middle" fill="#FFD23F">★</text>
+      `;
+      bocaD = 'M 85 168 Q 120 215 155 168'; // sonrisa gigante
+      break;
+  }
+
+  izq.innerHTML = ojos;
+  der.innerHTML = ojosDer;
+  boca.setAttribute('d', bocaD);
+}
+
+/* ─── Zona central: cambia por modo ──────────────────────────────────────── */
+function renderZonaCentral(e) {
+  const zona = document.getElementById('zona-central');
+
+  switch (e.modo) {
+    case 'PRESENTAR':
+    case 'PREGUNTAR': {
+      const cls = claseLongitud(e.palabra_incompleta);
+      const inputArea = e.escuchando ? renderInputArea() : '';
+      zona.innerHTML = `
+        <img class="imagen-palabra" src="/api/imagen/${encodeURIComponent(e.imagen)}" alt="${e.palabra}" />
+        <div class="palabra ${cls}">${palabraConCasillero(e.palabra_incompleta)}</div>
+        ${inputArea}
+      `;
+      if (e.escuchando) iniciarInputArea();
+      break;
+    }
+
+    case 'ALENTAR': {
+      // Celebración: "¡Muy bien!" con estilo festivo
+      zona.innerHTML = `
+        <div class="palabra" style="font-size: clamp(70px, 14vw, 180px); color: var(--robi-rosa); text-shadow: 0 6px 0 rgba(255,255,255,0.55), 0 0 40px rgba(255,107,107,0.45);">
+          ¡Muy bien!
+        </div>
+      `;
+      break;
+    }
+
+    case 'AYUDAR': {
+      const pistaHtml = e.pista
+        ? `<div class="pista">${escapeHtml(e.pista)}</div>`
+        : '';
+      const inputArea = e.escuchando ? renderInputArea() : '';
+      zona.innerHTML = `
+        <div class="palabra" style="font-size: clamp(54px, 10vw, 130px); color: var(--tinta);">
+          ¡Vamos de nuevo!
+        </div>
+        ${pistaHtml}
+        ${inputArea}
+      `;
+      if (e.escuchando) iniciarInputArea();
+      break;
+    }
+
+    case 'REVELAR': {
+      // Letra foco gigante + palabra completa con la letra revelada destacada
+      const cls = claseLongitud(e.palabra);
+      zona.innerHTML = `
+        <img class="imagen-palabra" src="/api/imagen/${encodeURIComponent(e.imagen)}" alt="${e.palabra}" />
+        <div class="palabra ${cls}">${palabraRevelada(e.palabra, e.palabra_incompleta)}</div>
+      `;
+      break;
+    }
+
+    case 'FINALIZAR': {
+      // Cierre celebratorio personalizado con el nombre del chico
+      const saludo = nombreNino ? `¡Lo lograste, ${nombreNino}!` : '¡Lo lograste!';
+      zona.innerHTML = `
+        <div class="palabra" style="font-size: clamp(48px, 9vw, 120px); color: var(--blanco); text-shadow: 0 6px 0 rgba(0,0,0,0.25), 0 0 40px rgba(255,255,255,0.4); text-align: center; line-height: 1.1;">
+          ${escapeHtml(saludo)}
+        </div>
+      `;
+      break;
+    }
+  }
+}
+
+/* ─── Helpers de render ──────────────────────────────────────────────────── */
+/**
+ * Devuelve la clase CSS de longitud apropiada para una palabra.
+ * ≤5 → palabra--corta | 6-7 → media | 8-9 → larga | ≥10 → muy-larga
+ */
+function claseLongitud(palabra) {
+  const n = palabra ? palabra.length : 0;
+  if (n <= 5) return 'palabra--corta';
+  if (n <= 7) return 'palabra--media';
+  if (n <= 9) return 'palabra--larga';
+  return 'palabra--muy-larga';
+}
+
+/**
+ * Recibe "palabra_incompleta" como "_una" y devuelve HTML con un casillero
+ * visualmente obvio donde está el "_", y las demás letras normalmente.
+ */
+function palabraConCasillero(palabraIncompleta) {
+  if (!palabraIncompleta) return '';
+  return [...palabraIncompleta].map(ch => {
+    if (ch === '_') {
+      return `<span class="letra casillero">?</span>`;
+    }
+    return `<span class="letra">${escapeHtml(ch)}</span>`;
+  }).join('');
+}
+
+/**
+ * Recibe la palabra completa "luna" y la incompleta "_una".
+ * Devuelve HTML con la letra que estaba faltando resaltada.
+ */
+function palabraRevelada(palabra, palabraIncompleta) {
+  if (!palabra) return '';
+  let pos = palabraIncompleta.indexOf('_');
+  if (pos < 0) pos = 0;
+  return [...palabra].map((ch, i) => {
+    if (i === pos) {
+      return `<span class="letra revelada">${escapeHtml(ch.toUpperCase())}</span>`;
+    }
+    return `<span class="letra">${escapeHtml(ch)}</span>`;
+  }).join('');
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ─── Panel DEMO ─────────────────────────────────────────────────────────── */
+function renderEstadoMini(e) {
+  const m = document.getElementById('estado-mini');
+  m.textContent =
+    `modo=${e.modo} | act=${(e.actividad_idx ?? '?')}+1/${e.total_actividades ?? '?'} | ` +
+    `intentos=${e.intentos_fallidos ?? '?'}/${e.max_intentos ?? '?'} | ` +
+    `palabra=${e.palabra} | grupo=${e.grupo}`;
+}
+
+async function demoResponder() {
+  const inp = document.getElementById('demo-respuesta');
+  const r = await fetch('/api/demo/responder', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ respuesta: inp.value })
+  });
+  inp.value = '';
+  await r.json();
+  pollEstado();
+}
+
+async function demoAvanzar() {
+  await fetch('/api/demo/avanzar', { method: 'POST' });
+  pollEstado();
+}
+
+async function demoReiniciar() {
+  await fetch('/api/demo/reiniciar', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}'
+  });
+  pollEstado();
+}
+
+async function demoSetModo(modo) {
+  await fetch('/api/demo/set-modo', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ modo })
+  });
+  pollEstado();
+}
+
+// Toggle panel con tecla D
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'd' || e.key === 'D') {
+    document.body.classList.toggle('demo-visible');
+  }
+  if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'demo-respuesta') {
+    demoResponder();
+  }
+});
+
+/* ─── Modo texto: enviar respuesta desde la web ──────────────────────────── */
+async function enviarRespuestaTexto(event) {
+  event.preventDefault();
+  const inp = document.getElementById('input-respuesta-texto');
+  const respuesta = inp.value.trim();
+  if (!respuesta) return;
+  inp.value = '';
+  await fetch('/api/responder', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ respuesta })
+  });
+}
+
+/**
+ * Devuelve el HTML del área de input según el contexto:
+ * - Si hay Web Speech API disponible: botón de micrófono grande
+ * - Si no (o modo_texto forzado): campo de texto
+ * Siempre incluye campo de texto como fallback.
+ */
+function renderInputArea() {
+  const tieneSpeech = ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
+  const micBtn = tieneSpeech
+    ? `<button type="button" id="btn-mic" class="btn-mic" onclick="hablarAlMic()" title="Hablar">🎙</button>`
+    : '';
+  return `
+    <form class="texto-respuesta" id="form-respuesta-texto" onsubmit="enviarRespuestaTexto(event)">
+      <input type="text" id="input-respuesta-texto" placeholder="Escribí la letra..." autocomplete="off" maxlength="20" />
+      ${micBtn}
+      <button type="submit" title="Enviar">→</button>
+    </form>
+  `;
+}
+
+function iniciarInputArea() {
+  setTimeout(() => {
+    const inp = document.getElementById('input-respuesta-texto');
+    if (inp) inp.focus();
+  }, 50);
+}
+
+let _micActivo = false;
+function hablarAlMic() {
+  if (_micActivo) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  const rec = new SR();
+  rec.lang = 'es-ES';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  const btn = document.getElementById('btn-mic');
+  if (btn) { btn.textContent = '⏹'; btn.style.background = 'var(--robi-rosa)'; }
+  _micActivo = true;
+  rec.onresult = async (ev) => {
+    const texto = ev.results[0][0].transcript.trim();
+    const inp = document.getElementById('input-respuesta-texto');
+    if (inp) inp.value = texto;
+    await fetch('/api/responder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ respuesta: texto })
+    });
+  };
+  rec.onerror = (ev) => console.error('STT error:', ev.error);
+  rec.onend = () => {
+    _micActivo = false;
+    if (btn) { btn.textContent = '🎙'; btn.style.background = ''; }
+  };
+  rec.start();
+}
+
+/* ─── Pantalla de bienvenida ─────────────────────────────────────────────── */
+async function enviarNombre(event) {
+  event.preventDefault();
+  const nombre = document.getElementById('input-nombre').value.trim();
+  if (!nombre) return;
+  // Guardamos el nombre para personalizar mensajes posteriores (ej. FINALIZAR)
+  nombreNino = nombre;
+  const boton = event.target.querySelector('button');
+  boton.textContent = '...';
+  boton.disabled = true;
+  try {
+    const r = await fetch('/api/iniciar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre })
+    });
+    if (r.ok) {
+      document.getElementById('pantalla-bienvenida').classList.add('oculta');
+    } else {
+      boton.textContent = '¡Empezar!';
+      boton.disabled = false;
+    }
+  } catch (e) {
+    boton.textContent = '¡Empezar!';
+    boton.disabled = false;
+  }
+}
+
+/* ─── Arranque ───────────────────────────────────────────────────────────── */
+// El polling ignora el estado "ESPERANDO", así que la pantalla de bienvenida
+// permanece visible hasta que main.py escriba el primer estado real.
+pollEstado();
+setInterval(pollEstado, POLL_MS);
+</script>
+</body>
+</html>

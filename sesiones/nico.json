@@ -1,0 +1,149 @@
+{
+  "nombre": "nico",
+  "grupo": "B",
+  "actividades_completadas": [
+    "m_mariposa_02",
+    "l_luna_01",
+    "m_mama_01",
+    "m_mono_01",
+    "p_pato_01"
+  ],
+  "historial_qa": [
+    {
+      "actividad_id": "p_pato_01",
+      "letra_foco": "P",
+      "palabra": "pato",
+      "pregunta": "¿Con qué letra empieza 'pato'?",
+      "respuesta_nino": "sí",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "p_pato_01",
+      "letra_foco": "P",
+      "palabra": "pato",
+      "pregunta": "¿Con qué letra empieza 'pato'?",
+      "respuesta_nino": "sí oye",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "p_pato_01",
+      "letra_foco": "P",
+      "palabra": "pato",
+      "pregunta": "¿Con qué letra empieza 'pato'?",
+      "respuesta_nino": "jajaja como si fuera de perú con pu",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "m_mono_01",
+      "letra_foco": "M",
+      "palabra": "mono",
+      "pregunta": "¿Con qué letra empieza 'mono'?",
+      "respuesta_nino": "es que te iba a decir quería hablar así también mono la concha de tu madre",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "m_mono_01",
+      "letra_foco": "M",
+      "palabra": "mono",
+      "pregunta": "¿Con qué letra empieza 'mono'?",
+      "respuesta_nino": "m m",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "m_mono_01",
+      "letra_foco": "M",
+      "palabra": "mono",
+      "pregunta": "¿Con qué letra empieza 'mono'?",
+      "respuesta_nino": "mi amor m",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "m_mariposa_02",
+      "letra_foco": "M",
+      "palabra": "mariposa",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_nino": "la prueba una puta otra vez",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "m_mariposa_02",
+      "letra_foco": "M",
+      "palabra": "mariposa",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_nino": "m m",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "m_mariposa_02",
+      "letra_foco": "M",
+      "palabra": "mariposa",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_nino": "ah no perdón",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "l_luna_01",
+      "letra_foco": "L",
+      "palabra": "luna",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "l_luna_01",
+      "letra_foco": "L",
+      "palabra": "luna",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "l_luna_01",
+      "letra_foco": "L",
+      "palabra": "luna",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "m_mama_01",
+      "letra_foco": "M",
+      "palabra": "mamá",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "le hablé rapero y entendió mamaguevo",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "m_mama_01",
+      "letra_foco": "M",
+      "palabra": "mamá",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "pero por qué se escucha el mamaguevo y jajaja",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "m_mama_01",
+      "letra_foco": "M",
+      "palabra": "mamá",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "stt de tiktok pero por qué se escucha el mamaguevo",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    }
+  ],
+  "ultima_sesion": "2026-07-16T20:29:05.204431"
+}

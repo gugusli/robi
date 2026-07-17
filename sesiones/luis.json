@@ -1,0 +1,65 @@
+{
+  "nombre": "luis",
+  "grupo": "B",
+  "actividades_completadas": [
+    "p_pato_01",
+    "m_mesa_01"
+  ],
+  "historial_qa": [
+    {
+      "actividad_id": "p_pato_01",
+      "letra_foco": "P",
+      "palabra": "pato",
+      "pregunta": "¿Con qué letra empieza 'pato'?",
+      "respuesta_nino": "p",
+      "resultado": "CORRECTO",
+      "intentos_fallidos": 0
+    },
+    {
+      "actividad_id": "m_mesa_01",
+      "letra_foco": "M",
+      "palabra": "mesa",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "m_mesa_01",
+      "letra_foco": "M",
+      "palabra": "mesa",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "m_mesa_01",
+      "letra_foco": "M",
+      "palabra": "mesa",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_nino": "",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "t_tren_01",
+      "letra_foco": "T",
+      "palabra": "tren",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "t_tren_01",
+      "letra_foco": "T",
+      "palabra": "tren",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    }
+  ],
+  "ultima_sesion": "2026-07-08T13:21:16.102573"
+}

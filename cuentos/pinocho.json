@@ -1,0 +1,40 @@
+{
+  "titulo": "Pinocho",
+  "fragmentos": [
+    {
+      "id": 1,
+      "texto": "Gepeto era un carpintero anciano que talló un muñeco de madera y lo llamó Pinocho. La noche antes de terminar, un hada azul visitó el taller y le dio vida al muñeco.",
+      "pregunta": "¿Quién construyó a Pinocho?",
+      "respuesta_esperada": "Gepeto",
+      "pista": "Era un anciano que trabajaba la madera..."
+    },
+    {
+      "id": 2,
+      "texto": "Pinocho era un niño de madera que quería ir a la escuela como los demás niños. Gepeto le compró un libro y una cartuchera para que pudiera estudiar.",
+      "pregunta": "¿De qué estaba hecho Pinocho?",
+      "respuesta_esperada": "de madera",
+      "pista": "Gepeto trabajaba tallando árboles..."
+    },
+    {
+      "id": 3,
+      "texto": "En el camino a la escuela, Pinocho conoció a un zorro y un gato que lo convencieron de ir al teatro de títeres en vez de estudiar. Allí Pinocho se volvió famoso por bailar y cantar.",
+      "pregunta": "¿Adónde fue Pinocho en vez de ir a la escuela?",
+      "respuesta_esperada": "al teatro de títeres",
+      "pista": "Era un lugar donde se presentaban espectáculos con marionetas..."
+    },
+    {
+      "id": 4,
+      "texto": "El hada azul apareció y le preguntó a Pinocho dónde había estado. Pinocho mintió y, cada vez que mentía, su nariz de madera crecía un poco más. Así aprendió que mentir está mal.",
+      "pregunta": "¿Qué le pasaba a Pinocho cuando mentía?",
+      "respuesta_esperada": "le crecía la nariz",
+      "pista": "Una parte de su cara se alargaba..."
+    },
+    {
+      "id": 5,
+      "texto": "Pinocho decidió portarse bien y buscar a Gepeto, que había salido a buscarlo. Se lo tragó una ballena. Pinocho hizo un fuego dentro de la ballena y ella estornudó. Así se salvaron. Por ser valiente y bueno, el hada lo convirtió en un niño de verdad.",
+      "pregunta": "¿En qué convirtió el hada a Pinocho al final?",
+      "respuesta_esperada": "en un niño de verdad",
+      "pista": "Ya no era de madera..."
+    }
+  ]
+}

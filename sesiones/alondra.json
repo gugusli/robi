@@ -1,0 +1,28 @@
+{
+  "nombre": "Alondra",
+  "grupo": "B",
+  "actividades_completadas": [
+    "s_sapo_01"
+  ],
+  "historial_qa": [
+    {
+      "actividad_id": "s_sapo_01",
+      "letra_foco": "S",
+      "palabra": "sapo",
+      "pregunta": "¿Con qué letra empieza 'sapo'?",
+      "respuesta_nino": "s",
+      "resultado": "CORRECTO",
+      "intentos_fallidos": 0
+    },
+    {
+      "actividad_id": "s_silla_01",
+      "letra_foco": "S",
+      "palabra": "silla",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    }
+  ],
+  "ultima_sesion": "2026-07-08T13:48:18.026148"
+}

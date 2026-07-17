@@ -1,0 +1,37 @@
+{
+  "nombre": "Agustín",
+  "grupo": "B",
+  "actividades_completadas": [
+    "l_lapiz_02"
+  ],
+  "historial_qa": [
+    {
+      "actividad_id": "l_lapiz_02",
+      "letra_foco": "L",
+      "palabra": "lápiz",
+      "pregunta": "¿Qué letra empieza esta palabra que usás para escribir?",
+      "respuesta_nino": "jajaja",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "l_lapiz_02",
+      "letra_foco": "L",
+      "palabra": "lápiz",
+      "pregunta": "¿Qué letra empieza esta palabra que usás para escribir?",
+      "respuesta_nino": "naranja de full time",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "l_lapiz_02",
+      "letra_foco": "L",
+      "palabra": "lápiz",
+      "pregunta": "¿Qué letra empieza esta palabra que usás para escribir?",
+      "respuesta_nino": "che la puta que te lo repito",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    }
+  ],
+  "ultima_sesion": "2026-07-08T15:44:36.431893"
+}

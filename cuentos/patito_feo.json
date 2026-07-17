@@ -1,0 +1,40 @@
+{
+  "titulo": "El Patito Feo",
+  "fragmentos": [
+    {
+      "id": 1,
+      "texto": "Una mamá pata empollaba sus huevos. Uno por uno fueron rompiéndose y salían patitos amarillos y hermosos. Pero quedaba un huevo más grande que los demás.",
+      "pregunta": "¿Qué animales estaban naciendo?",
+      "respuesta_esperada": "patitos",
+      "pista": "Eran animales que nadan en el agua..."
+    },
+    {
+      "id": 2,
+      "texto": "El huevo grande finalmente se rompió. De él salió un patito gris, grande y diferente a los demás. Todos los otros patitos se burlaban de él por ser distinto.",
+      "pregunta": "¿Cómo era el patito que salió del huevo grande?",
+      "respuesta_esperada": "gris y diferente",
+      "pista": "No era amarillo como los demás..."
+    },
+    {
+      "id": 3,
+      "texto": "El patito feo se sentía muy triste porque nadie quería jugar con él. Las gallinas lo picoteaban y los patos lo empujaban. Decidió irse lejos, al otro lado del estanque.",
+      "pregunta": "¿Por qué se fue el patito feo?",
+      "respuesta_esperada": "porque se sentía triste",
+      "pista": "Los demás animales no eran amables con él..."
+    },
+    {
+      "id": 4,
+      "texto": "Llegó el invierno y el patito feo estaba solo y pasaba frío. Unos campesinos lo recogieron y lo cuidaron hasta que llegó la primavera.",
+      "pregunta": "¿Quién cuidó al patito feo en el invierno?",
+      "respuesta_esperada": "unos campesinos",
+      "pista": "Eran personas que trabajan en el campo..."
+    },
+    {
+      "id": 5,
+      "texto": "Cuando llegó la primavera, el patito feo se miró en el agua y descubrió que ya no era un patito gris. Se había convertido en un hermoso cisne blanco. Los otros cisnes lo recibieron con alegría. Por fin era feliz.",
+      "pregunta": "¿En qué se convirtió el patito feo?",
+      "respuesta_esperada": "en un hermoso cisne",
+      "pista": "Era un ave blanca y elegante..."
+    }
+  ]
+}

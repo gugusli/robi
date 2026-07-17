@@ -1,0 +1,75 @@
+{
+  "letra": "L",
+  "actividades": [
+    {
+      "id": "l_luna_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "L",
+      "palabra": "luna",
+      "palabra_incompleta": "_una",
+      "imagen": "luna.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "l",
+      "variantes_validas": ["lu", "l"],
+      "pista": "La lengua toca los dientes de arriba y hacés 'lll'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "l_llave_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "L",
+      "palabra": "llave",
+      "palabra_incompleta": "_lave",
+      "imagen": "llave.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "l",
+      "variantes_validas": ["ll", "l"],
+      "pista": "La L hace el sonido 'lll'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "l_libro_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "L",
+      "palabra": "libro",
+      "palabra_incompleta": "_ibro",
+      "imagen": "libro.png",
+      "pregunta": "¿Con qué letra empieza 'libro'?",
+      "respuesta_esperada": "l",
+      "variantes_validas": ["li", "l"],
+      "pista": "Decí despacio: 'lll-ibro'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "l_lapiz_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "L",
+      "palabra": "lápiz",
+      "palabra_incompleta": "_ápiz",
+      "imagen": "lapiz.png",
+      "pregunta": "¿Qué letra empieza esta palabra que usás para escribir?",
+      "respuesta_esperada": "l",
+      "variantes_validas": ["la", "l"],
+      "pista": "Empieza igual que 'luna' y 'libro'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "l_lagartija_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "L",
+      "palabra": "lagartija",
+      "palabra_incompleta": "_agartija",
+      "imagen": "lagartija.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este animal?",
+      "respuesta_esperada": "l",
+      "variantes_validas": ["la", "l"],
+      "pista": "Es la misma letra que en 'luna' y 'llave'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

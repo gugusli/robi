@@ -1,0 +1,75 @@
+{
+  "letra": "S",
+  "actividades": [
+    {
+      "id": "s_sol_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "S",
+      "palabra": "sol",
+      "palabra_incompleta": "_ol",
+      "imagen": "sol.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "s",
+      "variantes_validas": ["so", "s"],
+      "pista": "Hacé el sonido de la serpiente: 'sss'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "s_silla_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "S",
+      "palabra": "silla",
+      "palabra_incompleta": "_illa",
+      "imagen": "silla.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "s",
+      "variantes_validas": ["si", "s"],
+      "pista": "La S hace el sonido 'sss', como la serpiente. ¿Cuál es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "s_sapo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "S",
+      "palabra": "sapo",
+      "palabra_incompleta": "_apo",
+      "imagen": "sapo.png",
+      "pregunta": "¿Con qué letra empieza 'sapo'?",
+      "respuesta_esperada": "s",
+      "variantes_validas": ["sa", "s"],
+      "pista": "Decí despacio: 'sss-apo'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "s_semilla_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "S",
+      "palabra": "semilla",
+      "palabra_incompleta": "_emilla",
+      "imagen": "semilla.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "s",
+      "variantes_validas": ["se", "s"],
+      "pista": "Empieza igual que 'sol' y 'silla'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "s_serpiente_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "S",
+      "palabra": "serpiente",
+      "palabra_incompleta": "_erpiente",
+      "imagen": "serpiente.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este animal?",
+      "respuesta_esperada": "s",
+      "variantes_validas": ["se", "s"],
+      "pista": "Este animal hace el sonido de su propia letra: 'sss'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

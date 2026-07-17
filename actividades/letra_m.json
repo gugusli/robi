@@ -1,0 +1,75 @@
+{
+  "letra": "M",
+  "actividades": [
+    {
+      "id": "m_mama_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "M",
+      "palabra": "mamá",
+      "palabra_incompleta": "_amá",
+      "imagen": "mama.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "m",
+      "variantes_validas": ["ma", "m"],
+      "pista": "Juntá los labios y hacé el sonido 'mmm'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "m_mesa_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "M",
+      "palabra": "mesa",
+      "palabra_incompleta": "_esa",
+      "imagen": "mesa.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "m",
+      "variantes_validas": ["me", "m"],
+      "pista": "La M hace el sonido 'mmm'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "m_mono_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "M",
+      "palabra": "mono",
+      "palabra_incompleta": "_ono",
+      "imagen": "mono.png",
+      "pregunta": "¿Con qué letra empieza 'mono'?",
+      "respuesta_esperada": "m",
+      "variantes_validas": ["mo", "m"],
+      "pista": "Decí la palabra despacio: 'mmm-ono'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "m_mariposa_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "M",
+      "palabra": "mariposa",
+      "palabra_incompleta": "_ariposa",
+      "imagen": "mariposa.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "m",
+      "variantes_validas": ["ma", "m"],
+      "pista": "Empieza igual que 'mamá' y 'mesa'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "m_murcielago_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "M",
+      "palabra": "murciélago",
+      "palabra_incompleta": "_urciélago",
+      "imagen": "murcielago.png",
+      "pregunta": "¿Con qué letra empieza esta palabra difícil?",
+      "respuesta_esperada": "m",
+      "variantes_validas": ["mu", "m"],
+      "pista": "Es la misma letra que en 'mamá' y 'mono'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

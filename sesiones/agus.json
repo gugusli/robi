@@ -1,0 +1,17 @@
+{
+  "nombre": "agus",
+  "grupo": "B",
+  "actividades_completadas": [],
+  "historial_qa": [
+    {
+      "actividad_id": "s_semilla_02",
+      "letra_foco": "S",
+      "palabra": "semilla",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    }
+  ],
+  "ultima_sesion": "2026-07-08T08:03:20.087704"
+}

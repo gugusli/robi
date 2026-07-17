@@ -1,0 +1,26 @@
+{
+  "nombre": "Martin",
+  "grupo": "B",
+  "actividades_completadas": [],
+  "historial_qa": [
+    {
+      "actividad_id": "m_mama_01",
+      "letra_foco": "M",
+      "palabra": "mamá",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "m m",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "m_mama_01",
+      "letra_foco": "M",
+      "palabra": "mamá",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    }
+  ],
+  "ultima_sesion": "2026-07-08T15:22:53.916167"
+}

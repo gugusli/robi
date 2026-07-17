@@ -1,0 +1,75 @@
+{
+  "letra": "T",
+  "actividades": [
+    {
+      "id": "t_tren_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "palabra": "tren",
+      "palabra_incompleta": "_ren",
+      "imagen": "tren.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["tr", "t"],
+      "pista": "La T hace un sonido cortito: 'ttt'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "t_taza_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "palabra": "taza",
+      "palabra_incompleta": "_aza",
+      "imagen": "taza.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["ta", "t"],
+      "pista": "La T hace el sonido 'ttt'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "t_topo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "palabra": "topo",
+      "palabra_incompleta": "_opo",
+      "imagen": "topo.png",
+      "pregunta": "¿Con qué letra empieza 'topo'?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["to", "t"],
+      "pista": "Decí despacio: 'ttt-opo'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "t_tortuga_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "palabra": "tortuga",
+      "palabra_incompleta": "_ortuga",
+      "imagen": "tortuga.png",
+      "pregunta": "¿Qué letra va al principio del nombre de este animal?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["to", "t"],
+      "pista": "Empieza igual que 'tren' y 'taza'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "t_telescopio_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "palabra": "telescopio",
+      "palabra_incompleta": "_elescopio",
+      "imagen": "telescopio.png",
+      "pregunta": "¿Con qué letra empieza esta palabra larga?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["te", "t"],
+      "pista": "Es la misma letra que en 'tren' y 'tortuga'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "titulo": "Caperucita Roja",
+  "fragmentos": [
+    {
+      "id": 1,
+      "texto": "Había una vez una niña que siempre usaba una capa roja. Por eso todos la llamaban Caperucita Roja.",
+      "pregunta": "¿Por qué la llamaban Caperucita Roja?",
+      "respuesta_esperada": "porque usaba una capa roja",
+      "pista": "Fijate en lo que siempre usaba la niña..."
+    },
+    {
+      "id": 2,
+      "texto": "Un día, su mamá le pidió que llevara una canasta con comida a la abuela, que vivía al otro lado del bosque.",
+      "pregunta": "¿Qué tenía que llevarle a la abuela?",
+      "respuesta_esperada": "una canasta con comida",
+      "pista": "Era algo para comer..."
+    },
+    {
+      "id": 3,
+      "texto": "En el bosque, Caperucita se encontró con el lobo. El lobo le preguntó a dónde iba y ella le contó todo.",
+      "pregunta": "¿Con quién se encontró Caperucita en el bosque?",
+      "respuesta_esperada": "con el lobo",
+      "pista": "Era un animal grande y peludo..."
+    },
+    {
+      "id": 4,
+      "texto": "El lobo llegó antes a la casa de la abuela, se la comió y se disfrazó con su ropa para esperar a Caperucita.",
+      "pregunta": "¿Qué hizo el lobo con la abuela?",
+      "respuesta_esperada": "se la comió",
+      "pista": "El lobo tenía mucha hambre..."
+    },
+    {
+      "id": 5,
+      "texto": "Cuando Caperucita llegó, notó que su abuela tenía orejas y dientes muy grandes. Un cazador escuchó los ruidos, entró a la casa y salvó a la abuela.",
+      "pregunta": "¿Quién salvó a la abuela?",
+      "respuesta_esperada": "el cazador",
+      "pista": "Era alguien que trabajaba en el bosque..."
+    }
+  ]
+}

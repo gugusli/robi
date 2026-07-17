@@ -1,0 +1,40 @@
+{
+  "titulo": "Ricitos de Oro y los Tres Osos",
+  "fragmentos": [
+    {
+      "id": 1,
+      "texto": "En una casa del bosque vivía una familia de tres osos: papá oso, mamá osa y bebé oso. Un día prepararon la sopa y salieron a pasear mientras se enfriaba.",
+      "pregunta": "¿Quiénes vivían en la casa del bosque?",
+      "respuesta_esperada": "una familia de osos",
+      "pista": "Eran animales grandes y peludos..."
+    },
+    {
+      "id": 2,
+      "texto": "Una niña llamada Ricitos de Oro pasó caminando por el bosque y vio la casa. Tenía curiosidad y entró. Primero vio tres tazones de sopa en la mesa.",
+      "pregunta": "¿Cómo se llamaba la niña que entró a la casa?",
+      "respuesta_esperada": "Ricitos de Oro",
+      "pista": "Era por su hermoso cabello..."
+    },
+    {
+      "id": 3,
+      "texto": "Ricitos de Oro probó la sopa del tazón grande y estaba muy caliente. Probó la del tazón mediano y estaba muy fría. Probó la del tazón pequeño y estaba justo perfecta, y se la comió toda.",
+      "pregunta": "¿De quién era la sopa que Ricitos de Oro se comió?",
+      "respuesta_esperada": "del osito pequeño",
+      "pista": "El tazón más chiquito..."
+    },
+    {
+      "id": 4,
+      "texto": "Después fue a la sala y vio tres sillas. Se sentó en la silla grande, pero era muy dura. Se sentó en la silla mediana, pero era muy blanda. Se sentó en la silla pequeña y era justo perfecta, pero se rompió.",
+      "pregunta": "¿Qué pasó con la silla pequeña?",
+      "respuesta_esperada": "se rompió",
+      "pista": "No era muy resistente..."
+    },
+    {
+      "id": 5,
+      "texto": "Cansada, subió a ver los tres catres. El grande era muy duro, el mediano muy blando, y el pequeño justo perfecto. Se quedó dormida. Los osos volvieron y la encontraron. Ricitos de Oro se despertó, se asustó y salió corriendo. Nunca más volvió a entrar a una casa sin permiso.",
+      "pregunta": "¿Qué hizo Ricitos de Oro cuando la encontraron los osos?",
+      "respuesta_esperada": "salió corriendo",
+      "pista": "Se asustó mucho al ver a los osos..."
+    }
+  ]
+}

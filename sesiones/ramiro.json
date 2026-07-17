@@ -1,0 +1,187 @@
+{
+  "nombre": "ramiro",
+  "grupo": "B",
+  "actividades_completadas": [
+    "l_llave_01",
+    "l_lapiz_02",
+    "t_taza_01",
+    "m_mama_01",
+    "p_pato_01",
+    "t_tren_01",
+    "p_puerta_02"
+  ],
+  "historial_qa": [
+    {
+      "actividad_id": "m_mama_01",
+      "letra_foco": "M",
+      "palabra": "mamá",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "m",
+      "resultado": "CORRECTO",
+      "intentos_fallidos": 0
+    },
+    {
+      "actividad_id": "l_llave_01",
+      "letra_foco": "L",
+      "palabra": "llave",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_nino": "l",
+      "resultado": "CORRECTO",
+      "intentos_fallidos": 0
+    },
+    {
+      "actividad_id": "t_topo_01",
+      "letra_foco": "T",
+      "palabra": "topo",
+      "pregunta": "¿Con qué letra empieza 'topo'?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "t_topo_01",
+      "letra_foco": "T",
+      "palabra": "topo",
+      "pregunta": "¿Con qué letra empieza 'topo'?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "p_puerta_02",
+      "letra_foco": "P",
+      "palabra": "puerta",
+      "pregunta": "Completá la palabra: ¿qué letra va al principio?",
+      "respuesta_nino": "eh",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "p_puerta_02",
+      "letra_foco": "P",
+      "palabra": "puerta",
+      "pregunta": "Completá la palabra: ¿qué letra va al principio?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "p_puerta_02",
+      "letra_foco": "P",
+      "palabra": "puerta",
+      "pregunta": "Completá la palabra: ¿qué letra va al principio?",
+      "respuesta_nino": "",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "t_tren_01",
+      "letra_foco": "T",
+      "palabra": "tren",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "adiós",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "t_tren_01",
+      "letra_foco": "T",
+      "palabra": "tren",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "lo que es el problema principal que tiene",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "t_tren_01",
+      "letra_foco": "T",
+      "palabra": "tren",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_nino": "literalmente se lleva la lógica",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "p_pato_01",
+      "letra_foco": "P",
+      "palabra": "pato",
+      "pregunta": "¿Con qué letra empieza 'pato'?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "p_pato_01",
+      "letra_foco": "P",
+      "palabra": "pato",
+      "pregunta": "¿Con qué letra empieza 'pato'?",
+      "respuesta_nino": "paco el platea había dormido frente a preferencial",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "p_pato_01",
+      "letra_foco": "P",
+      "palabra": "pato",
+      "pregunta": "¿Con qué letra empieza 'pato'?",
+      "respuesta_nino": "",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "l_lapiz_02",
+      "letra_foco": "L",
+      "palabra": "lápiz",
+      "pregunta": "¿Qué letra empieza esta palabra que usás para escribir?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "l_lapiz_02",
+      "letra_foco": "L",
+      "palabra": "lápiz",
+      "pregunta": "¿Qué letra empieza esta palabra que usás para escribir?",
+      "respuesta_nino": "",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "l_lapiz_02",
+      "letra_foco": "L",
+      "palabra": "lápiz",
+      "pregunta": "¿Qué letra empieza esta palabra que usás para escribir?",
+      "respuesta_nino": "",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    },
+    {
+      "actividad_id": "t_taza_01",
+      "letra_foco": "T",
+      "palabra": "taza",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_nino": "gracias",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 1
+    },
+    {
+      "actividad_id": "t_taza_01",
+      "letra_foco": "T",
+      "palabra": "taza",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_nino": "de qué tipo de",
+      "resultado": "INCORRECTO",
+      "intentos_fallidos": 2
+    },
+    {
+      "actividad_id": "t_taza_01",
+      "letra_foco": "T",
+      "palabra": "taza",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_nino": "aquí estamos hablando de artes",
+      "resultado": "REVELADO",
+      "intentos_fallidos": 3
+    }
+  ],
+  "ultima_sesion": "2026-07-16T18:54:19.876426"
+}

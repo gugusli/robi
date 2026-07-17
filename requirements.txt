@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────────────────
+# requirements.txt — dependencias reales del proyecto Robi
+# Instalar con:  pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────────────
+
+# Voz
+speechrecognition    # STT — reconocimiento de voz (Google Web Speech)
+pyttsx3              # TTS — síntesis de voz local offline
+
+# Backend
+requests             # llamadas HTTP a OpenRouter (ai.py)
+python-dotenv        # carga .env con OPENROUTER_API_KEY_* (main.py)
+flask                # servidor web local (robi_web.py)
+pyngrok              # túnel HTTPS para acceso desde celular
+
+# Tests
+pytest
+
+# ─────────────────────────────────────────────────────────────────────────
+# Notas:
+# - speech_recognition necesita PyAudio para acceder al micrófono.
+#   En Linux:   sudo apt-get install portaudio19-dev python3-pyaudio
+#   En Windows: pip install pipwin && pipwin install pyaudio
+#   En macOS:   brew install portaudio && pip install pyaudio
+#
+# - pyttsx3 necesita eSpeak en Linux:  sudo apt-get install espeak
+#
+# - Las siguientes dependencias NO se usan más (eran del stack viejo
+#   con gTTS + pygame). Se eliminaron:
+#     gTTS, pygame, sounddevice, numpy
+# ─────────────────────────────────────────────────────────────────────────
