@@ -1,0 +1,25 @@
+name: Comprobar disponibilidad de RObi
+
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: robi-salud
+  cancel-in-progress: false
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    steps:
+      - name: Comprobar el endpoint de salud en Render
+        shell: bash
+        run: |
+          respuesta=$(curl --fail --silent --show-error --connect-timeout 15 \
+            --max-time 85 --retry 1 --retry-max-time 100 \
+            https://robi-educativo.onrender.com/healthz)
+          jq --exit-status '.ok == true' <<< "$respuesta"
