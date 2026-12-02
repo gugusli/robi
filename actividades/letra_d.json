@@ -1,0 +1,142 @@
+{
+  "letra": "D",
+  "actividades": [
+    {
+      "id": "d_dedo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "D",
+      "posicion_letra": "inicio",
+      "palabra": "dedo",
+      "palabra_incompleta": "_edo",
+      "imagen": "dedo.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "d",
+      "variantes_validas": ["de", "d"],
+      "pista": "La lengua toca los dientes de arriba y hacés el sonido 'ddd'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "d_dado_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "D",
+      "posicion_letra": "inicio",
+      "palabra": "dado",
+      "palabra_incompleta": "_ado",
+      "imagen": "dado.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "d",
+      "variantes_validas": ["da", "d", "de"],
+      "pista": "La D hace el sonido 'ddd'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "d_diente_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "D",
+      "posicion_letra": "inicio",
+      "palabra": "diente",
+      "palabra_incompleta": "_iente",
+      "imagen": "diente.png",
+      "pregunta": "¿Con qué letra empieza 'diente'?",
+      "respuesta_esperada": "d",
+      "variantes_validas": ["di", "d", "de"],
+      "pista": "Decí despacio: 'ddd-iente'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "d_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "D",
+      "posicion_letra": "inicio",
+      "palabra": "dedo",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con D? Tocá el dibujo.",
+      "respuesta_esperada": "dedo",
+      "variantes_validas": ["dedo", "de"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'ddd'.",
+      "opciones": [
+        {
+          "etiqueta": "dedo",
+          "emoji": "👆",
+          "correcta": true
+        },
+        {
+          "etiqueta": "sol",
+          "emoji": "☀️",
+          "correcta": false
+        },
+        {
+          "etiqueta": "mano",
+          "emoji": "🤚",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "d_dado_02",
+      "tipo": "silaba",
+      "letra_foco": "D",
+      "posicion_letra": "inicio",
+      "palabra": "dado",
+      "palabra_incompleta": "_do",
+      "imagen": "dado.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Da…",
+      "respuesta_esperada": "da",
+      "variantes_validas": ["da"],
+      "pista": "Decí 'ddd-aaa-do'. La primera parte, junta, es 'da'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "d_dulce_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "D",
+      "posicion_letra": "inicio",
+      "palabra": "dulce",
+      "palabra_incompleta": "_ulce",
+      "imagen": "dulce.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "d",
+      "variantes_validas": ["du", "d", "de"],
+      "pista": "Empieza igual que 'dedo' y 'dado'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "d_dedo_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "D",
+      "posicion_letra": "inicio",
+      "palabra": "dedo",
+      "palabra_incompleta": "____",
+      "imagen": "dedo.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "dedo",
+      "variantes_validas": ["dedo"],
+      "pista": "Tiene uno en cada mano y sirve para señalar.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "d_dinosaurio_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "D",
+      "posicion_letra": "inicio",
+      "palabra": "dinosaurio",
+      "palabra_incompleta": "_inosaurio",
+      "imagen": "dinosaurio.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este animal prehistórico?",
+      "respuesta_esperada": "d",
+      "variantes_validas": ["di", "d", "de"],
+      "pista": "Es la misma letra que en 'dedo' y 'dado'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

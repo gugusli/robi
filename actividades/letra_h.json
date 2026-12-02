@@ -1,0 +1,142 @@
+{
+  "letra": "H",
+  "actividades": [
+    {
+      "id": "h_hoja_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "H",
+      "posicion_letra": "inicio",
+      "palabra": "hoja",
+      "palabra_incompleta": "_oja",
+      "imagen": "hoja.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "h",
+      "variantes_validas": ["ho", "h", "hache", "ache"],
+      "pista": "La H es silenciosa, no se escucha cuando hablás. La palabra empieza con el sonido 'ooo'. ¿Qué letra ves al principio?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "h_huevo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "H",
+      "posicion_letra": "inicio",
+      "palabra": "huevo",
+      "palabra_incompleta": "_uevo",
+      "imagen": "huevo.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "h",
+      "variantes_validas": ["hu", "h", "hache", "ache"],
+      "pista": "La H no tiene sonido propio. En 'huevo' empezás diciendo 'uuu'. La letra que ves es la H.",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "h_hormiga_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "H",
+      "posicion_letra": "inicio",
+      "palabra": "hormiga",
+      "palabra_incompleta": "_ormiga",
+      "imagen": "hormiga.png",
+      "pregunta": "¿Con qué letra empieza 'hormiga'?",
+      "respuesta_esperada": "h",
+      "variantes_validas": ["ho", "h", "hache", "ache"],
+      "pista": "Decí despacio: 'ormiga'. ¿Ves que suena como si empezara con O? Pero lleva una H adelante.",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "h_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "H",
+      "posicion_letra": "inicio",
+      "palabra": "hoja",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con H? Tocá el dibujo.",
+      "respuesta_esperada": "hoja",
+      "variantes_validas": ["hoja", "ho"],
+      "pista": "La H es la letra silenciosa. Buscá el dibujo cuya palabra tiene H adelante.",
+      "opciones": [
+        {
+          "etiqueta": "hoja",
+          "emoji": "🍃",
+          "correcta": true
+        },
+        {
+          "etiqueta": "gato",
+          "emoji": "🐱",
+          "correcta": false
+        },
+        {
+          "etiqueta": "barco",
+          "emoji": "⛵",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "h_huevo_02",
+      "tipo": "silaba",
+      "letra_foco": "H",
+      "posicion_letra": "inicio",
+      "palabra": "huevo",
+      "palabra_incompleta": "_evo",
+      "imagen": "huevo.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Hue…",
+      "respuesta_esperada": "hue",
+      "variantes_validas": ["hue", "ue"],
+      "pista": "Decí 'hue-vo'. La primera parte es 'hue'. La H no suena pero está escrita.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "h_helado_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "H",
+      "posicion_letra": "inicio",
+      "palabra": "helado",
+      "palabra_incompleta": "_elado",
+      "imagen": "helado.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "h",
+      "variantes_validas": ["he", "h", "hache", "ache"],
+      "pista": "Empieza igual que 'hoja' y 'huevo'. La letra silenciosa.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "h_hoja_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "H",
+      "posicion_letra": "inicio",
+      "palabra": "hoja",
+      "palabra_incompleta": "____",
+      "imagen": "hoja.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "hoja",
+      "variantes_validas": ["hoja"],
+      "pista": "Crece en los árboles y suele ser verde.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "h_helicoptero_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "H",
+      "posicion_letra": "inicio",
+      "palabra": "helicóptero",
+      "palabra_incompleta": "_elicóptero",
+      "imagen": "helicoptero.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este vehículo?",
+      "respuesta_esperada": "h",
+      "variantes_validas": ["he", "h", "hache", "ache"],
+      "pista": "Es la misma letra silenciosa que en 'hoja' y 'huevo'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

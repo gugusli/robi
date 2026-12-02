@@ -1,0 +1,142 @@
+{
+  "letra": "Y",
+  "actividades": [
+    {
+      "id": "y_yoyo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Y",
+      "posicion_letra": "inicio",
+      "palabra": "yoyo",
+      "palabra_incompleta": "_oyo",
+      "imagen": "yoyo.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "y",
+      "variantes_validas": ["yo", "y", "ye", "i griega"],
+      "pista": "La Y hace el sonido 'y' como al decir '¡ya!'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "y_yogur_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Y",
+      "posicion_letra": "inicio",
+      "palabra": "yogur",
+      "palabra_incompleta": "_ogur",
+      "imagen": "yogur.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "y",
+      "variantes_validas": ["yo", "y", "ye", "i griega"],
+      "pista": "La Y hace el sonido 'y'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "y_yegua_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Y",
+      "posicion_letra": "inicio",
+      "palabra": "yegua",
+      "palabra_incompleta": "_egua",
+      "imagen": "yegua.png",
+      "pregunta": "¿Con qué letra empieza 'yegua'?",
+      "respuesta_esperada": "y",
+      "variantes_validas": ["ye", "y", "i griega"],
+      "pista": "Decí despacio: 'y-egua'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "y_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "Y",
+      "posicion_letra": "inicio",
+      "palabra": "yoyo",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con Y? Tocá el dibujo.",
+      "respuesta_esperada": "yoyo",
+      "variantes_validas": ["yoyo", "yo"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'y'.",
+      "opciones": [
+        {
+          "etiqueta": "yoyo",
+          "emoji": "🪀",
+          "correcta": true
+        },
+        {
+          "etiqueta": "barco",
+          "emoji": "⛵",
+          "correcta": false
+        },
+        {
+          "etiqueta": "estrella",
+          "emoji": "⭐",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "y_yoyo_02",
+      "tipo": "silaba",
+      "letra_foco": "Y",
+      "posicion_letra": "inicio",
+      "palabra": "yoyo",
+      "palabra_incompleta": "_yo",
+      "imagen": "yoyo.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Yo…",
+      "respuesta_esperada": "yo",
+      "variantes_validas": ["yo"],
+      "pista": "Decí 'y-ooo-yo'. La primera parte, junta, es 'yo'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "y_yogur_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "Y",
+      "posicion_letra": "inicio",
+      "palabra": "yogur",
+      "palabra_incompleta": "_ogur",
+      "imagen": "yogur.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "y",
+      "variantes_validas": ["yo", "y", "ye", "i griega"],
+      "pista": "Empieza igual que 'yoyo' y 'yegua'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "y_yegua_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "Y",
+      "posicion_letra": "inicio",
+      "palabra": "yegua",
+      "palabra_incompleta": "_____",
+      "imagen": "yegua.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "yegua",
+      "variantes_validas": ["yegua"],
+      "pista": "Es el caballo hembra que corre muy rápido.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "y_yaguarete_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "Y",
+      "posicion_letra": "inicio",
+      "palabra": "yaguareté",
+      "palabra_incompleta": "_aguareté",
+      "imagen": "yaguarete.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este animal argentino?",
+      "respuesta_esperada": "y",
+      "variantes_validas": ["ya", "y", "ye", "i griega"],
+      "pista": "Es la misma letra que en 'yoyo' y 'yogur'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

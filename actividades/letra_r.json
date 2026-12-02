@@ -1,0 +1,142 @@
+{
+  "letra": "R",
+  "actividades": [
+    {
+      "id": "r_rana_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "R",
+      "posicion_letra": "inicio",
+      "palabra": "rana",
+      "palabra_incompleta": "_ana",
+      "imagen": "rana.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "r",
+      "variantes_validas": ["ra", "r", "erre"],
+      "pista": "La punta de la lengua vibra suavemente cerca del paladar: 'rrr'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "r_ropa_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "R",
+      "posicion_letra": "inicio",
+      "palabra": "ropa",
+      "palabra_incompleta": "_opa",
+      "imagen": "ropa.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "r",
+      "variantes_validas": ["ro", "r", "erre"],
+      "pista": "La R hace el sonido 'rrr'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "r_rueda_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "R",
+      "posicion_letra": "inicio",
+      "palabra": "rueda",
+      "palabra_incompleta": "_ueda",
+      "imagen": "rueda.png",
+      "pregunta": "¿Con qué letra empieza 'rueda'?",
+      "respuesta_esperada": "r",
+      "variantes_validas": ["ru", "r", "erre"],
+      "pista": "Decí despacio: 'rrr-ueda'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "r_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "R",
+      "posicion_letra": "inicio",
+      "palabra": "rana",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con R? Tocá el dibujo.",
+      "respuesta_esperada": "rana",
+      "variantes_validas": ["rana", "ra"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'rrr'.",
+      "opciones": [
+        {
+          "etiqueta": "rana",
+          "emoji": "🐸",
+          "correcta": true
+        },
+        {
+          "etiqueta": "avión",
+          "emoji": "✈️",
+          "correcta": false
+        },
+        {
+          "etiqueta": "libro",
+          "emoji": "📚",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "r_rana_02",
+      "tipo": "silaba",
+      "letra_foco": "R",
+      "posicion_letra": "inicio",
+      "palabra": "rana",
+      "palabra_incompleta": "_na",
+      "imagen": "rana.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Ra…",
+      "respuesta_esperada": "ra",
+      "variantes_validas": ["ra"],
+      "pista": "Decí 'rrr-aaa-na'. La primera parte, junta, es 'ra'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "r_reloj_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "R",
+      "posicion_letra": "inicio",
+      "palabra": "reloj",
+      "palabra_incompleta": "_eloj",
+      "imagen": "reloj.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "r",
+      "variantes_validas": ["re", "r", "erre"],
+      "pista": "Empieza igual que 'rana' y 'ropa'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "r_rana_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "R",
+      "posicion_letra": "inicio",
+      "palabra": "rana",
+      "palabra_incompleta": "____",
+      "imagen": "rana.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "rana",
+      "variantes_validas": ["rana"],
+      "pista": "Es verde, salta mucho y vive cerca del agua.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "r_robot_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "R",
+      "posicion_letra": "inicio",
+      "palabra": "robot",
+      "palabra_incompleta": "_obot",
+      "imagen": "robot.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este personaje?",
+      "respuesta_esperada": "r",
+      "variantes_validas": ["ro", "r", "erre"],
+      "pista": "Es la misma letra que en 'rana' y 'rueda'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

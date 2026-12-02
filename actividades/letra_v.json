@@ -1,0 +1,142 @@
+{
+  "letra": "V",
+  "actividades": [
+    {
+      "id": "v_vaca_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "V",
+      "posicion_letra": "inicio",
+      "palabra": "vaca",
+      "palabra_incompleta": "_aca",
+      "imagen": "vaca.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "v",
+      "variantes_validas": ["va", "v", "ve", "uve"],
+      "pista": "En Argentina la V y la B suenan igual: 'b'. Juntás los labios y hacés 'vvv'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "v_ventana_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "V",
+      "posicion_letra": "inicio",
+      "palabra": "ventana",
+      "palabra_incompleta": "_entana",
+      "imagen": "ventana.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "v",
+      "variantes_validas": ["ve", "v", "uve"],
+      "pista": "La V hace el sonido 'b' como en 'vaca'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "v_violin_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "V",
+      "posicion_letra": "inicio",
+      "palabra": "violín",
+      "palabra_incompleta": "_iolín",
+      "imagen": "violin.png",
+      "pregunta": "¿Con qué letra empieza 'violín'?",
+      "respuesta_esperada": "v",
+      "variantes_validas": ["vi", "v", "uve"],
+      "pista": "Decí despacio: 'v-iolín'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "v_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "V",
+      "posicion_letra": "inicio",
+      "palabra": "vaca",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con V? Tocá el dibujo.",
+      "respuesta_esperada": "vaca",
+      "variantes_validas": ["vaca", "va"],
+      "pista": "Buscá el dibujo cuya palabra empieza con V.",
+      "opciones": [
+        {
+          "etiqueta": "vaca",
+          "emoji": "🐮",
+          "correcta": true
+        },
+        {
+          "etiqueta": "pato",
+          "emoji": "🦆",
+          "correcta": false
+        },
+        {
+          "etiqueta": "estrella",
+          "emoji": "⭐",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "v_vaca_02",
+      "tipo": "silaba",
+      "letra_foco": "V",
+      "posicion_letra": "inicio",
+      "palabra": "vaca",
+      "palabra_incompleta": "_ca",
+      "imagen": "vaca.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Va…",
+      "respuesta_esperada": "va",
+      "variantes_validas": ["va"],
+      "pista": "Decí 'v-aaa-ca'. La primera parte, junta, es 'va'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "v_volcán_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "V",
+      "posicion_letra": "inicio",
+      "palabra": "volcán",
+      "palabra_incompleta": "_olcán",
+      "imagen": "volcan.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "v",
+      "variantes_validas": ["vo", "v", "uve"],
+      "pista": "Empieza igual que 'vaca' y 'ventana'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "v_vaca_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "V",
+      "posicion_letra": "inicio",
+      "palabra": "vaca",
+      "palabra_incompleta": "____",
+      "imagen": "vaca.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "vaca",
+      "variantes_validas": ["vaca"],
+      "pista": "Es un animal de granja que da leche.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "v_velociraptor_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "V",
+      "posicion_letra": "inicio",
+      "palabra": "velociraptor",
+      "palabra_incompleta": "_elociraptor",
+      "imagen": "velociraptor.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este dinosaurio?",
+      "respuesta_esperada": "v",
+      "variantes_validas": ["ve", "v", "uve"],
+      "pista": "Es la misma letra que en 'vaca' y 'ventana'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

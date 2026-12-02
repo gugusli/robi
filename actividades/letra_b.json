@@ -1,0 +1,142 @@
+{
+  "letra": "B",
+  "actividades": [
+    {
+      "id": "b_barco_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "B",
+      "posicion_letra": "inicio",
+      "palabra": "barco",
+      "palabra_incompleta": "_arco",
+      "imagen": "barco.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "b",
+      "variantes_validas": ["ba", "b", "be", "be"],
+      "pista": "Juntás los labios y soltás el aire de golpe: 'bbb'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "b_boca_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "B",
+      "posicion_letra": "inicio",
+      "palabra": "boca",
+      "palabra_incompleta": "_oca",
+      "imagen": "boca.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "b",
+      "variantes_validas": ["bo", "b", "be"],
+      "pista": "La B hace el sonido 'bbb'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "b_bolsa_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "B",
+      "posicion_letra": "inicio",
+      "palabra": "bolsa",
+      "palabra_incompleta": "_olsa",
+      "imagen": "bolsa.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "b",
+      "variantes_validas": ["bo", "b", "be"],
+      "pista": "Decí despacio: 'bbb-olsa'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "b_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "B",
+      "posicion_letra": "inicio",
+      "palabra": "barco",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con B? Tocá el dibujo.",
+      "respuesta_esperada": "barco",
+      "variantes_validas": ["barco", "ba"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'bbb'.",
+      "opciones": [
+        {
+          "etiqueta": "barco",
+          "emoji": "⛵",
+          "correcta": true
+        },
+        {
+          "etiqueta": "luna",
+          "emoji": "🌙",
+          "correcta": false
+        },
+        {
+          "etiqueta": "silla",
+          "emoji": "🪑",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "b_boca_02",
+      "tipo": "silaba",
+      "letra_foco": "B",
+      "posicion_letra": "inicio",
+      "palabra": "boca",
+      "palabra_incompleta": "_ca",
+      "imagen": "boca.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Bo…",
+      "respuesta_esperada": "bo",
+      "variantes_validas": ["bo"],
+      "pista": "Decí 'bbb-ooo-ca'. La primera parte, junta, es 'bo'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "b_bolsa_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "B",
+      "posicion_letra": "inicio",
+      "palabra": "bolsa",
+      "palabra_incompleta": "_olsa",
+      "imagen": "bolsa.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "b",
+      "variantes_validas": ["bo", "b", "be"],
+      "pista": "Empieza igual que 'barco' y 'boca'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "b_barco_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "B",
+      "posicion_letra": "inicio",
+      "palabra": "barco",
+      "palabra_incompleta": "_____",
+      "imagen": "barco.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "barco",
+      "variantes_validas": ["barco"],
+      "pista": "Navega por el mar y lleva personas o cosas.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "b_bombero_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "B",
+      "posicion_letra": "inicio",
+      "palabra": "bombero",
+      "palabra_incompleta": "_ombero",
+      "imagen": "bombero.png",
+      "pregunta": "¿Con qué letra empieza el nombre de esta persona?",
+      "respuesta_esperada": "b",
+      "variantes_validas": ["bo", "b", "be"],
+      "pista": "Es la misma letra que en 'barco' y 'boca'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

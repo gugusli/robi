@@ -1,0 +1,142 @@
+{
+  "letra": "F",
+  "actividades": [
+    {
+      "id": "f_foca_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "F",
+      "posicion_letra": "inicio",
+      "palabra": "foca",
+      "palabra_incompleta": "_oca",
+      "imagen": "foca.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "f",
+      "variantes_validas": ["fo", "f", "efe"],
+      "pista": "Los dientes de arriba tocan el labio de abajo y sale el aire: 'fff'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "f_flor_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "F",
+      "posicion_letra": "inicio",
+      "palabra": "flor",
+      "palabra_incompleta": "_lor",
+      "imagen": "flor.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "f",
+      "variantes_validas": ["fl", "f", "efe"],
+      "pista": "La F hace el sonido 'fff'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "f_fuego_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "F",
+      "posicion_letra": "inicio",
+      "palabra": "fuego",
+      "palabra_incompleta": "_uego",
+      "imagen": "fuego.png",
+      "pregunta": "¿Con qué letra empieza 'fuego'?",
+      "respuesta_esperada": "f",
+      "variantes_validas": ["fu", "f", "efe"],
+      "pista": "Decí despacio: 'fff-uego'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "f_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "F",
+      "posicion_letra": "inicio",
+      "palabra": "foca",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con F? Tocá el dibujo.",
+      "respuesta_esperada": "foca",
+      "variantes_validas": ["foca", "fo"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'fff'.",
+      "opciones": [
+        {
+          "etiqueta": "foca",
+          "emoji": "🦭",
+          "correcta": true
+        },
+        {
+          "etiqueta": "casa",
+          "emoji": "🏠",
+          "correcta": false
+        },
+        {
+          "etiqueta": "perro",
+          "emoji": "🐶",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "f_flor_02",
+      "tipo": "silaba",
+      "letra_foco": "F",
+      "posicion_letra": "inicio",
+      "palabra": "flor",
+      "palabra_incompleta": "_lor",
+      "imagen": "flor.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Fl…",
+      "respuesta_esperada": "fl",
+      "variantes_validas": ["fl", "flo"],
+      "pista": "Decí 'fff-lll-or'. Las dos primeras letras, juntas, son 'fl'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "f_frutilla_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "F",
+      "posicion_letra": "inicio",
+      "palabra": "frutilla",
+      "palabra_incompleta": "_rutilla",
+      "imagen": "frutilla.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "f",
+      "variantes_validas": ["fr", "f", "efe"],
+      "pista": "Empieza igual que 'foca' y 'flor'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "f_foca_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "F",
+      "posicion_letra": "inicio",
+      "palabra": "foca",
+      "palabra_incompleta": "____",
+      "imagen": "foca.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "foca",
+      "variantes_validas": ["foca"],
+      "pista": "Es un animal del mar que aplaude con las aletas.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "f_fantasma_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "F",
+      "posicion_letra": "inicio",
+      "palabra": "fantasma",
+      "palabra_incompleta": "_antasma",
+      "imagen": "fantasma.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este personaje?",
+      "respuesta_esperada": "f",
+      "variantes_validas": ["fa", "f", "efe"],
+      "pista": "Es la misma letra que en 'foca' y 'fuego'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

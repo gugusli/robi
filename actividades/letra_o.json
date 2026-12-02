@@ -1,0 +1,142 @@
+{
+  "letra": "O",
+  "actividades": [
+    {
+      "id": "o_oso_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "O",
+      "posicion_letra": "inicio",
+      "palabra": "oso",
+      "palabra_incompleta": "_so",
+      "imagen": "oso.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["os", "o"],
+      "pista": "Hacés un círculo con los labios y sale el sonido 'ooo'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "o_ojo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "O",
+      "posicion_letra": "inicio",
+      "palabra": "ojo",
+      "palabra_incompleta": "_jo",
+      "imagen": "ojo.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["oj", "o"],
+      "pista": "La O hace el sonido 'ooo'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "o_oveja_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "O",
+      "posicion_letra": "inicio",
+      "palabra": "oveja",
+      "palabra_incompleta": "_veja",
+      "imagen": "oveja.png",
+      "pregunta": "¿Con qué letra empieza 'oveja'?",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["ov", "o"],
+      "pista": "Decí despacio: 'ooo-veja'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "o_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "O",
+      "posicion_letra": "inicio",
+      "palabra": "oso",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con O? Tocá el dibujo.",
+      "respuesta_esperada": "oso",
+      "variantes_validas": ["oso", "os"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'ooo'.",
+      "opciones": [
+        {
+          "etiqueta": "oso",
+          "emoji": "🐻",
+          "correcta": true
+        },
+        {
+          "etiqueta": "barco",
+          "emoji": "⛵",
+          "correcta": false
+        },
+        {
+          "etiqueta": "nube",
+          "emoji": "☁️",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "o_oso_02",
+      "tipo": "silaba",
+      "letra_foco": "O",
+      "posicion_letra": "inicio",
+      "palabra": "oso",
+      "palabra_incompleta": "_so",
+      "imagen": "oso.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? O…",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["o", "os"],
+      "pista": "Decí 'ooo-so'. La primera parte es solo 'o'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "o_oruga_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "O",
+      "posicion_letra": "inicio",
+      "palabra": "oruga",
+      "palabra_incompleta": "_ruga",
+      "imagen": "oruga.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["or", "o"],
+      "pista": "Empieza igual que 'oso' y 'oveja'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "o_oveja_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "O",
+      "posicion_letra": "inicio",
+      "palabra": "oveja",
+      "palabra_incompleta": "_____",
+      "imagen": "oveja.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "oveja",
+      "variantes_validas": ["oveja"],
+      "pista": "Es un animal que hace 'beee' y tiene lana.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "o_oruga_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "O",
+      "posicion_letra": "inicio",
+      "palabra": "oruga",
+      "palabra_incompleta": "_ruga",
+      "imagen": "oruga.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este animalito?",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["or", "o"],
+      "pista": "Es la misma letra que en 'oso' y 'ojo'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

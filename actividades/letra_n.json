@@ -1,0 +1,142 @@
+{
+  "letra": "N",
+  "actividades": [
+    {
+      "id": "n_nube_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "N",
+      "posicion_letra": "inicio",
+      "palabra": "nube",
+      "palabra_incompleta": "_ube",
+      "imagen": "nube.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "n",
+      "variantes_validas": ["nu", "n", "ene"],
+      "pista": "La punta de la lengua toca justo detrás de los dientes de arriba y hacés 'nnn'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "n_nariz_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "N",
+      "posicion_letra": "inicio",
+      "palabra": "nariz",
+      "palabra_incompleta": "_ariz",
+      "imagen": "nariz.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "n",
+      "variantes_validas": ["na", "n", "ene"],
+      "pista": "La N hace el sonido 'nnn'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "n_nido_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "N",
+      "posicion_letra": "inicio",
+      "palabra": "nido",
+      "palabra_incompleta": "_ido",
+      "imagen": "nido.png",
+      "pregunta": "¿Con qué letra empieza 'nido'?",
+      "respuesta_esperada": "n",
+      "variantes_validas": ["ni", "n", "ene"],
+      "pista": "Decí despacio: 'nnn-ido'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "n_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "N",
+      "posicion_letra": "inicio",
+      "palabra": "nube",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con N? Tocá el dibujo.",
+      "respuesta_esperada": "nube",
+      "variantes_validas": ["nube", "nu"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'nnn'.",
+      "opciones": [
+        {
+          "etiqueta": "nube",
+          "emoji": "☁️",
+          "correcta": true
+        },
+        {
+          "etiqueta": "pelota",
+          "emoji": "⚽",
+          "correcta": false
+        },
+        {
+          "etiqueta": "globo",
+          "emoji": "🎈",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "n_nariz_02",
+      "tipo": "silaba",
+      "letra_foco": "N",
+      "posicion_letra": "inicio",
+      "palabra": "nariz",
+      "palabra_incompleta": "_riz",
+      "imagen": "nariz.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Na…",
+      "respuesta_esperada": "na",
+      "variantes_validas": ["na"],
+      "pista": "Decí 'nnn-aaa-riz'. La primera parte, junta, es 'na'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "n_naranja_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "N",
+      "posicion_letra": "inicio",
+      "palabra": "naranja",
+      "palabra_incompleta": "_aranja",
+      "imagen": "naranja.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "n",
+      "variantes_validas": ["na", "n", "ene"],
+      "pista": "Empieza igual que 'nube' y 'nariz'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "n_nube_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "N",
+      "posicion_letra": "inicio",
+      "palabra": "nube",
+      "palabra_incompleta": "____",
+      "imagen": "nube.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "nube",
+      "variantes_validas": ["nube"],
+      "pista": "Es blanca y esponjosa y flota en el cielo.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "n_nave_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "N",
+      "posicion_letra": "inicio",
+      "palabra": "nave",
+      "palabra_incompleta": "_ave",
+      "imagen": "nave.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este vehículo espacial?",
+      "respuesta_esperada": "n",
+      "variantes_validas": ["na", "n", "ene"],
+      "pista": "Es la misma letra que en 'nube' y 'nariz'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

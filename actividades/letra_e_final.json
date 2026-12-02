@@ -1,0 +1,70 @@
+{
+  "letra": "E",
+  "actividades": [
+    {
+      "id": "e_nube_final_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "E",
+      "posicion_letra": "final",
+      "palabra": "nube",
+      "palabra_incompleta": "nub_",
+      "imagen": "nube.png",
+      "pregunta": "¿Con qué letra termina esta palabra?",
+      "respuesta_esperada": "e",
+      "variantes_validas": ["e"],
+      "pista": "Escuchá el final: 'nu-beee'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "e_leche_final_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "E",
+      "posicion_letra": "final",
+      "palabra": "leche",
+      "palabra_incompleta": "lech_",
+      "imagen": "leche.png",
+      "pregunta": "¿Qué letra le falta al final de esta palabra?",
+      "respuesta_esperada": "e",
+      "variantes_validas": ["e"],
+      "pista": "Escuchá el final: 'le-cheee'. ¿Qué letra es esa?",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "e_nieve_final_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "E",
+      "posicion_letra": "final",
+      "palabra": "nieve",
+      "palabra_incompleta": "niev_",
+      "imagen": "nieve.png",
+      "pregunta": "¿Con qué letra termina 'nieve'?",
+      "respuesta_esperada": "e",
+      "variantes_validas": ["e"],
+      "pista": "Escuchá el final: 'nie-veee'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "e_discrimina_final_01",
+      "tipo": "discriminacion",
+      "letra_foco": "E",
+      "posicion_letra": "final",
+      "palabra": "noche",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál termina con E? Tocá el dibujo.",
+      "respuesta_esperada": "noche",
+      "variantes_validas": ["noche", "e"],
+      "pista": "Buscá el dibujo cuyo nombre termina con el sonido 'eee'.",
+      "opciones": [
+        {"etiqueta": "noche", "emoji": "🌃", "correcta": true},
+        {"etiqueta": "sol",   "emoji": "☀️", "correcta": false},
+        {"etiqueta": "tren",  "emoji": "🚂", "correcta": false}
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    }
+  ]
+}

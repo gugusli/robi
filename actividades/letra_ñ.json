@@ -1,0 +1,142 @@
+{
+  "letra": "Ñ",
+  "actividades": [
+    {
+      "id": "ñ_ñandu_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Ñ",
+      "posicion_letra": "inicio",
+      "palabra": "ñandú",
+      "palabra_incompleta": "_andú",
+      "imagen": "ñandu.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "ñ",
+      "variantes_validas": ["ña", "ñ", "eñe"],
+      "pista": "La lengua toca el paladar y el sonido sale junto: 'ñ' como en '¡niños!'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "ñ_ñato_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Ñ",
+      "posicion_letra": "inicio",
+      "palabra": "ñato",
+      "palabra_incompleta": "_ato",
+      "imagen": "ñato.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "ñ",
+      "variantes_validas": ["ña", "ñ", "eñe"],
+      "pista": "La Ñ hace el sonido especial 'ñ'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "ñ_ñoqui_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Ñ",
+      "posicion_letra": "inicio",
+      "palabra": "ñoqui",
+      "palabra_incompleta": "_oqui",
+      "imagen": "ñoqui.png",
+      "pregunta": "¿Con qué letra empieza 'ñoqui'?",
+      "respuesta_esperada": "ñ",
+      "variantes_validas": ["ño", "ñ", "eñe"],
+      "pista": "Decí despacio: 'ñ-oqui'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "ñ_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "Ñ",
+      "posicion_letra": "inicio",
+      "palabra": "ñandú",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con Ñ? Tocá el dibujo.",
+      "respuesta_esperada": "ñandú",
+      "variantes_validas": ["ñandú", "ñandu", "ña"],
+      "pista": "La Ñ tiene ese sonido especial. Buscá el dibujo que empieza con 'ñ'.",
+      "opciones": [
+        {
+          "etiqueta": "ñandú",
+          "emoji": "🦜",
+          "correcta": true
+        },
+        {
+          "etiqueta": "gato",
+          "emoji": "🐱",
+          "correcta": false
+        },
+        {
+          "etiqueta": "flor",
+          "emoji": "🌸",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "ñ_ñoqui_02",
+      "tipo": "silaba",
+      "letra_foco": "Ñ",
+      "posicion_letra": "inicio",
+      "palabra": "ñoqui",
+      "palabra_incompleta": "_qui",
+      "imagen": "ñoqui.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Ño…",
+      "respuesta_esperada": "ño",
+      "variantes_validas": ["ño"],
+      "pista": "Decí 'ñ-ooo-qui'. La primera parte, junta, es 'ño'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "ñ_ñandu_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "Ñ",
+      "posicion_letra": "inicio",
+      "palabra": "ñandú",
+      "palabra_incompleta": "_andú",
+      "imagen": "ñandu.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "ñ",
+      "variantes_validas": ["ña", "ñ", "eñe"],
+      "pista": "Empieza igual que 'ñoqui'. La Ñ es la única letra del abecedario español.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "ñ_ñandu_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "Ñ",
+      "posicion_letra": "inicio",
+      "palabra": "ñandú",
+      "palabra_incompleta": "_____",
+      "imagen": "ñandu.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "ñandú",
+      "variantes_validas": ["ñandú", "ñandu"],
+      "pista": "Es un pájaro muy grande de Argentina que no puede volar.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "ñ_ñoqui_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "Ñ",
+      "posicion_letra": "inicio",
+      "palabra": "ñoqui",
+      "palabra_incompleta": "_oqui",
+      "imagen": "ñoqui.png",
+      "pregunta": "¿Con qué letra empieza el nombre de esta comida?",
+      "respuesta_esperada": "ñ",
+      "variantes_validas": ["ño", "ñ", "eñe"],
+      "pista": "Es la misma letra que en 'ñandú'. La letra especial del español.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

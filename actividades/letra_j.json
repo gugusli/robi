@@ -1,0 +1,142 @@
+{
+  "letra": "J",
+  "actividades": [
+    {
+      "id": "j_jabón_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "J",
+      "posicion_letra": "inicio",
+      "palabra": "jabón",
+      "palabra_incompleta": "_abón",
+      "imagen": "jabon.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "j",
+      "variantes_validas": ["ja", "j", "jota"],
+      "pista": "El aire sale del fondo de la garganta, como un soplido fuerte: 'jjj'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "j_jirafa_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "J",
+      "posicion_letra": "inicio",
+      "palabra": "jirafa",
+      "palabra_incompleta": "_irafa",
+      "imagen": "jirafa.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "j",
+      "variantes_validas": ["ji", "j", "jota"],
+      "pista": "La J hace el sonido 'jjj'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "j_jugo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "J",
+      "posicion_letra": "inicio",
+      "palabra": "jugo",
+      "palabra_incompleta": "_ugo",
+      "imagen": "jugo.png",
+      "pregunta": "¿Con qué letra empieza 'jugo'?",
+      "respuesta_esperada": "j",
+      "variantes_validas": ["ju", "j", "jota"],
+      "pista": "Decí despacio: 'jjj-ugo'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "j_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "J",
+      "posicion_letra": "inicio",
+      "palabra": "jirafa",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con J? Tocá el dibujo.",
+      "respuesta_esperada": "jirafa",
+      "variantes_validas": ["jirafa", "ji"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'jjj'.",
+      "opciones": [
+        {
+          "etiqueta": "jirafa",
+          "emoji": "🦒",
+          "correcta": true
+        },
+        {
+          "etiqueta": "casa",
+          "emoji": "🏠",
+          "correcta": false
+        },
+        {
+          "etiqueta": "mono",
+          "emoji": "🐒",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "j_jugo_02",
+      "tipo": "silaba",
+      "letra_foco": "J",
+      "posicion_letra": "inicio",
+      "palabra": "jugo",
+      "palabra_incompleta": "_go",
+      "imagen": "jugo.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Ju…",
+      "respuesta_esperada": "ju",
+      "variantes_validas": ["ju"],
+      "pista": "Decí 'jjj-uuu-go'. La primera parte, junta, es 'ju'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "j_jardin_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "J",
+      "posicion_letra": "inicio",
+      "palabra": "jardín",
+      "palabra_incompleta": "_ardín",
+      "imagen": "jardin.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "j",
+      "variantes_validas": ["ja", "j", "jota"],
+      "pista": "Empieza igual que 'jabón' y 'jirafa'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "j_jirafa_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "J",
+      "posicion_letra": "inicio",
+      "palabra": "jirafa",
+      "palabra_incompleta": "______",
+      "imagen": "jirafa.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "jirafa",
+      "variantes_validas": ["jirafa"],
+      "pista": "Es el animal más alto del mundo y tiene el cuello muy, muy largo.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "j_jugador_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "J",
+      "posicion_letra": "inicio",
+      "palabra": "jugador",
+      "palabra_incompleta": "_ugador",
+      "imagen": "jugador.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "j",
+      "variantes_validas": ["ju", "j", "jota"],
+      "pista": "Es la misma letra que en 'jirafa' y 'jabón'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

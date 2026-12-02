@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: robi-educativo
+    runtime: python
+    plan: free
+    branch: codex/render-robi
+    buildCommand: pip install -r requirements-hosting.txt
+    startCommand: python hosting.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: ROBI_HOST
+        value: 0.0.0.0
+      - key: ROBI_URL_SCHEME
+        value: https
+      - key: ROBI_MAX_VISITORS
+        value: '6'

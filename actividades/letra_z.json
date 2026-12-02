@@ -1,0 +1,142 @@
+{
+  "letra": "Z",
+  "actividades": [
+    {
+      "id": "z_zapato_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Z",
+      "posicion_letra": "inicio",
+      "palabra": "zapato",
+      "palabra_incompleta": "_apato",
+      "imagen": "zapato.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "z",
+      "variantes_validas": ["za", "z", "zeta", "ceta"],
+      "pista": "La lengua se acerca a los dientes de arriba y sale un sonido como 's': 'zzz'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "z_zorro_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Z",
+      "posicion_letra": "inicio",
+      "palabra": "zorro",
+      "palabra_incompleta": "_orro",
+      "imagen": "zorro.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "z",
+      "variantes_validas": ["zo", "z", "zeta", "ceta"],
+      "pista": "La Z hace el sonido 'zzz'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "z_zanahoria_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Z",
+      "posicion_letra": "inicio",
+      "palabra": "zanahoria",
+      "palabra_incompleta": "_anahoria",
+      "imagen": "zanahoria.png",
+      "pregunta": "¿Con qué letra empieza 'zanahoria'?",
+      "respuesta_esperada": "z",
+      "variantes_validas": ["za", "z", "zeta", "ceta"],
+      "pista": "Decí despacio: 'zzz-anahoria'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "z_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "Z",
+      "posicion_letra": "inicio",
+      "palabra": "zapato",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con Z? Tocá el dibujo.",
+      "respuesta_esperada": "zapato",
+      "variantes_validas": ["zapato", "za"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'zzz'.",
+      "opciones": [
+        {
+          "etiqueta": "zapato",
+          "emoji": "👟",
+          "correcta": true
+        },
+        {
+          "etiqueta": "avión",
+          "emoji": "✈️",
+          "correcta": false
+        },
+        {
+          "etiqueta": "pelota",
+          "emoji": "⚽",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "z_zapato_02",
+      "tipo": "silaba",
+      "letra_foco": "Z",
+      "posicion_letra": "inicio",
+      "palabra": "zapato",
+      "palabra_incompleta": "_pato",
+      "imagen": "zapato.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Za…",
+      "respuesta_esperada": "za",
+      "variantes_validas": ["za"],
+      "pista": "Decí 'zzz-aaa-pato'. La primera parte, junta, es 'za'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "z_zorro_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "Z",
+      "posicion_letra": "inicio",
+      "palabra": "zorro",
+      "palabra_incompleta": "_orro",
+      "imagen": "zorro.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "z",
+      "variantes_validas": ["zo", "z", "zeta", "ceta"],
+      "pista": "Empieza igual que 'zapato' y 'zanahoria'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "z_zapato_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "Z",
+      "posicion_letra": "inicio",
+      "palabra": "zapato",
+      "palabra_incompleta": "______",
+      "imagen": "zapato.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "zapato",
+      "variantes_validas": ["zapato"],
+      "pista": "Lo usás en el pie para caminar.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "z_zorro_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "Z",
+      "posicion_letra": "inicio",
+      "palabra": "zorro",
+      "palabra_incompleta": "_orro",
+      "imagen": "zorro.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este animal?",
+      "respuesta_esperada": "z",
+      "variantes_validas": ["zo", "z", "zeta", "ceta"],
+      "pista": "Es la misma letra que en 'zapato' y 'zanahoria'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

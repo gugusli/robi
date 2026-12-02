@@ -1,0 +1,70 @@
+{
+  "letra": "Z",
+  "actividades": [
+    {
+      "id": "z_pez_final_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Z",
+      "posicion_letra": "final",
+      "palabra": "pez",
+      "palabra_incompleta": "pe_",
+      "imagen": "pez.png",
+      "pregunta": "¿Con qué letra termina esta palabra?",
+      "respuesta_esperada": "z",
+      "variantes_validas": ["z", "zeta", "ceta"],
+      "pista": "Escuchá el final: 'pe-zzz'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "z_nariz_final_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "Z",
+      "posicion_letra": "final",
+      "palabra": "nariz",
+      "palabra_incompleta": "nari_",
+      "imagen": "nariz.png",
+      "pregunta": "¿Qué letra le falta al final de esta palabra?",
+      "respuesta_esperada": "z",
+      "variantes_validas": ["z", "zeta", "ceta"],
+      "pista": "Escuchá el final: 'na-ri-zzz'. ¿Qué letra es esa?",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "z_lapiz_final_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "Z",
+      "posicion_letra": "final",
+      "palabra": "lápiz",
+      "palabra_incompleta": "lápi_",
+      "imagen": "lapiz.png",
+      "pregunta": "¿Con qué letra termina 'lápiz'?",
+      "respuesta_esperada": "z",
+      "variantes_validas": ["z", "zeta", "ceta"],
+      "pista": "Escuchá el final: 'lá-pi-zzz'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "z_discrimina_final_01",
+      "tipo": "discriminacion",
+      "letra_foco": "Z",
+      "posicion_letra": "final",
+      "palabra": "pez",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál termina con Z? Tocá el dibujo.",
+      "respuesta_esperada": "pez",
+      "variantes_validas": ["pez", "z", "zeta", "ceta"],
+      "pista": "Buscá el dibujo cuyo nombre termina con el sonido 'zzz'.",
+      "opciones": [
+        {"etiqueta": "pez",  "emoji": "🐟", "correcta": true},
+        {"etiqueta": "sol",  "emoji": "☀️", "correcta": false},
+        {"etiqueta": "gato", "emoji": "🐱", "correcta": false}
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    }
+  ]
+}

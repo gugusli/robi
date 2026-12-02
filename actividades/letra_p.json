@@ -1,0 +1,142 @@
+{
+  "letra": "P",
+  "actividades": [
+    {
+      "id": "p_perro_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "P",
+      "posicion_letra": "inicio",
+      "palabra": "perro",
+      "palabra_incompleta": "_erro",
+      "imagen": "perro.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "p",
+      "variantes_validas": ["pe", "p"],
+      "pista": "Escuchá el sonido al principio: 'ppp-erro'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "p_pelota_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "P",
+      "posicion_letra": "inicio",
+      "palabra": "pelota",
+      "palabra_incompleta": "_elota",
+      "imagen": "pelota.png",
+      "pregunta": "¿Qué letra le falta a esta palabra?",
+      "respuesta_esperada": "p",
+      "variantes_validas": ["pe", "p"],
+      "pista": "La P hace el sonido 'ppp'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "p_pato_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "P",
+      "posicion_letra": "inicio",
+      "palabra": "pato",
+      "palabra_incompleta": "_ato",
+      "imagen": "pato.png",
+      "pregunta": "¿Con qué letra empieza 'pato'?",
+      "respuesta_esperada": "p",
+      "variantes_validas": ["pa", "p"],
+      "pista": "Decí la palabra despacio: 'ppp-ato'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "p_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "P",
+      "posicion_letra": "inicio",
+      "palabra": "pelota",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con P? Tocá el dibujo.",
+      "respuesta_esperada": "pelota",
+      "variantes_validas": ["pelota", "pe"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'ppp'.",
+      "opciones": [
+        {
+          "etiqueta": "pelota",
+          "emoji": "⚽",
+          "correcta": true
+        },
+        {
+          "etiqueta": "luna",
+          "emoji": "🌙",
+          "correcta": false
+        },
+        {
+          "etiqueta": "gato",
+          "emoji": "🐱",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "p_pato_02",
+      "tipo": "silaba",
+      "letra_foco": "P",
+      "posicion_letra": "inicio",
+      "palabra": "pato",
+      "palabra_incompleta": "_to",
+      "imagen": "pato.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Pa…",
+      "respuesta_esperada": "pa",
+      "variantes_validas": ["pa"],
+      "pista": "Decí 'ppp-aaa-to'. La primera parte, junta, es 'pa'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "p_puerta_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "P",
+      "posicion_letra": "inicio",
+      "palabra": "puerta",
+      "palabra_incompleta": "_uerta",
+      "imagen": "puerta.png",
+      "pregunta": "Completá la palabra: ¿qué letra va al principio?",
+      "respuesta_esperada": "p",
+      "variantes_validas": ["pu", "p", "pe"],
+      "pista": "La primera letra es la misma que en 'perro' y 'pelota'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "p_pato_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "P",
+      "posicion_letra": "inicio",
+      "palabra": "pato",
+      "palabra_incompleta": "____",
+      "imagen": "pato.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "pato",
+      "variantes_validas": ["pato"],
+      "pista": "Es un animal que nada en el lago y hace 'cuac'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "p_princesa_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "P",
+      "posicion_letra": "inicio",
+      "palabra": "princesa",
+      "palabra_incompleta": "_rincesa",
+      "imagen": "princesa.png",
+      "pregunta": "¿Qué letra empieza esta palabra?",
+      "respuesta_esperada": "p",
+      "variantes_validas": ["pr", "p", "pe"],
+      "pista": "Empieza igual que 'perro' y 'pato'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

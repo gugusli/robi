@@ -1,0 +1,142 @@
+{
+  "letra": "E",
+  "actividades": [
+    {
+      "id": "e_elefante_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "E",
+      "posicion_letra": "inicio",
+      "palabra": "elefante",
+      "palabra_incompleta": "_lefante",
+      "imagen": "elefante.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "e",
+      "variantes_validas": ["el", "e"],
+      "pista": "Abrís la boca un poco y estirás los labios: 'eee'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "e_escalera_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "E",
+      "posicion_letra": "inicio",
+      "palabra": "escalera",
+      "palabra_incompleta": "_scalera",
+      "imagen": "escalera.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "e",
+      "variantes_validas": ["es", "e"],
+      "pista": "La E hace el sonido 'eee'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "e_estrella_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "E",
+      "posicion_letra": "inicio",
+      "palabra": "estrella",
+      "palabra_incompleta": "_strella",
+      "imagen": "estrella.png",
+      "pregunta": "¿Con qué letra empieza 'estrella'?",
+      "respuesta_esperada": "e",
+      "variantes_validas": ["es", "e"],
+      "pista": "Decí despacio: 'eee-strella'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "e_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "E",
+      "posicion_letra": "inicio",
+      "palabra": "elefante",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con E? Tocá el dibujo.",
+      "respuesta_esperada": "elefante",
+      "variantes_validas": ["elefante", "el"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'eee'.",
+      "opciones": [
+        {
+          "etiqueta": "elefante",
+          "emoji": "🐘",
+          "correcta": true
+        },
+        {
+          "etiqueta": "barco",
+          "emoji": "⛵",
+          "correcta": false
+        },
+        {
+          "etiqueta": "casa",
+          "emoji": "🏠",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "e_estrella_02",
+      "tipo": "silaba",
+      "letra_foco": "E",
+      "posicion_letra": "inicio",
+      "palabra": "estrella",
+      "palabra_incompleta": "_strella",
+      "imagen": "estrella.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Es…",
+      "respuesta_esperada": "es",
+      "variantes_validas": ["es"],
+      "pista": "Decí 'eee-sss-trella'. La primera parte, junta, es 'es'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "e_espejo_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "E",
+      "posicion_letra": "inicio",
+      "palabra": "espejo",
+      "palabra_incompleta": "_spejo",
+      "imagen": "espejo.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "e",
+      "variantes_validas": ["es", "e"],
+      "pista": "Empieza igual que 'elefante' y 'estrella'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "e_elefante_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "E",
+      "posicion_letra": "inicio",
+      "palabra": "elefante",
+      "palabra_incompleta": "________",
+      "imagen": "elefante.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "elefante",
+      "variantes_validas": ["elefante"],
+      "pista": "Es el animal más grande de la tierra y tiene una trompa muy larga.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "e_escorpion_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "E",
+      "posicion_letra": "inicio",
+      "palabra": "escorpión",
+      "palabra_incompleta": "_scorpión",
+      "imagen": "escorpion.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este animal?",
+      "respuesta_esperada": "e",
+      "variantes_validas": ["es", "e"],
+      "pista": "Es la misma letra que en 'elefante' y 'estrella'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

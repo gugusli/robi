@@ -1,0 +1,142 @@
+{
+  "letra": "C",
+  "actividades": [
+    {
+      "id": "c_casa_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "C",
+      "posicion_letra": "inicio",
+      "palabra": "casa",
+      "palabra_incompleta": "_asa",
+      "imagen": "casa.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "c",
+      "variantes_validas": ["ca", "c", "ce"],
+      "pista": "La lengua va atrás y hacés el sonido 'k' como en 'casa'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "c_cama_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "C",
+      "posicion_letra": "inicio",
+      "palabra": "cama",
+      "palabra_incompleta": "_ama",
+      "imagen": "cama.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "c",
+      "variantes_validas": ["ca", "c", "ce"],
+      "pista": "La C hace el sonido 'k'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "c_conejo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "C",
+      "posicion_letra": "inicio",
+      "palabra": "conejo",
+      "palabra_incompleta": "_onejo",
+      "imagen": "conejo.png",
+      "pregunta": "¿Con qué letra empieza 'conejo'?",
+      "respuesta_esperada": "c",
+      "variantes_validas": ["co", "c", "ce"],
+      "pista": "Decí despacio: 'k-onejo'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "c_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "C",
+      "posicion_letra": "inicio",
+      "palabra": "casa",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con C? Tocá el dibujo.",
+      "respuesta_esperada": "casa",
+      "variantes_validas": ["casa", "ca"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'k'.",
+      "opciones": [
+        {
+          "etiqueta": "casa",
+          "emoji": "🏠",
+          "correcta": true
+        },
+        {
+          "etiqueta": "perro",
+          "emoji": "🐶",
+          "correcta": false
+        },
+        {
+          "etiqueta": "árbol",
+          "emoji": "🌳",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "c_cama_02",
+      "tipo": "silaba",
+      "letra_foco": "C",
+      "posicion_letra": "inicio",
+      "palabra": "cama",
+      "palabra_incompleta": "_ma",
+      "imagen": "cama.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Ca…",
+      "respuesta_esperada": "ca",
+      "variantes_validas": ["ca"],
+      "pista": "Decí 'k-aaa-ma'. La primera parte, junta, es 'ca'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "c_caballo_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "C",
+      "posicion_letra": "inicio",
+      "palabra": "caballo",
+      "palabra_incompleta": "_aballo",
+      "imagen": "caballo.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "c",
+      "variantes_validas": ["ca", "c", "ce"],
+      "pista": "Empieza igual que 'casa' y 'cama'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "c_casa_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "C",
+      "posicion_letra": "inicio",
+      "palabra": "casa",
+      "palabra_incompleta": "____",
+      "imagen": "casa.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "casa",
+      "variantes_validas": ["casa"],
+      "pista": "Es el lugar donde vivís con tu familia.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "c_cocodrilo_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "C",
+      "posicion_letra": "inicio",
+      "palabra": "cocodrilo",
+      "palabra_incompleta": "_ocodrilo",
+      "imagen": "cocodrilo.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este animal?",
+      "respuesta_esperada": "c",
+      "variantes_validas": ["co", "c", "ce"],
+      "pista": "Es la misma letra que en 'casa' y 'cama'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

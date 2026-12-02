@@ -1,0 +1,70 @@
+{
+  "letra": "N",
+  "actividades": [
+    {
+      "id": "n_tren_final_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "N",
+      "posicion_letra": "final",
+      "palabra": "tren",
+      "palabra_incompleta": "tre_",
+      "imagen": "tren.png",
+      "pregunta": "¿Con qué letra termina esta palabra?",
+      "respuesta_esperada": "n",
+      "variantes_validas": ["n", "ene"],
+      "pista": "Escuchá el final: 'tre-nnn'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "n_jabon_final_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "N",
+      "posicion_letra": "final",
+      "palabra": "jabón",
+      "palabra_incompleta": "jabó_",
+      "imagen": "jabon.png",
+      "pregunta": "¿Qué letra le falta al final de esta palabra?",
+      "respuesta_esperada": "n",
+      "variantes_validas": ["n", "ene"],
+      "pista": "Escuchá el final: 'ja-bó-nnn'. ¿Qué letra es esa?",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "n_avion_final_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "N",
+      "posicion_letra": "final",
+      "palabra": "avión",
+      "palabra_incompleta": "avió_",
+      "imagen": "avion.png",
+      "pregunta": "¿Con qué letra termina 'avión'?",
+      "respuesta_esperada": "n",
+      "variantes_validas": ["n", "ene"],
+      "pista": "Escuchá el final: 'a-vió-nnn'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "n_discrimina_final_01",
+      "tipo": "discriminacion",
+      "letra_foco": "N",
+      "posicion_letra": "final",
+      "palabra": "tren",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál termina con N? Tocá el dibujo.",
+      "respuesta_esperada": "tren",
+      "variantes_validas": ["tren", "n", "ene"],
+      "pista": "Buscá el dibujo cuyo nombre termina con el sonido 'nnn'.",
+      "opciones": [
+        {"etiqueta": "tren", "emoji": "🚂", "correcta": true},
+        {"etiqueta": "gato", "emoji": "🐱", "correcta": false},
+        {"etiqueta": "luna", "emoji": "🌙", "correcta": false}
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    }
+  ]
+}

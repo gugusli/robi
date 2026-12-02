@@ -1,0 +1,70 @@
+{
+  "letra": "R",
+  "actividades": [
+    {
+      "id": "r_flor_final_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "R",
+      "posicion_letra": "final",
+      "palabra": "flor",
+      "palabra_incompleta": "flo_",
+      "imagen": "flor.png",
+      "pregunta": "¿Con qué letra termina esta palabra?",
+      "respuesta_esperada": "r",
+      "variantes_validas": ["r", "erre"],
+      "pista": "Escuchá el final: 'flo-rrr'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "r_mar_final_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "R",
+      "posicion_letra": "final",
+      "palabra": "mar",
+      "palabra_incompleta": "ma_",
+      "imagen": "mar.png",
+      "pregunta": "¿Qué letra le falta al final de esta palabra?",
+      "respuesta_esperada": "r",
+      "variantes_validas": ["r", "erre"],
+      "pista": "Escuchá el final: 'ma-rrr'. ¿Qué letra es esa?",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "r_tambor_final_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "R",
+      "posicion_letra": "final",
+      "palabra": "tambor",
+      "palabra_incompleta": "tambo_",
+      "imagen": "tambor.png",
+      "pregunta": "¿Con qué letra termina 'tambor'?",
+      "respuesta_esperada": "r",
+      "variantes_validas": ["r", "erre"],
+      "pista": "Escuchá el final: 'tam-bo-rrr'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "r_discrimina_final_01",
+      "tipo": "discriminacion",
+      "letra_foco": "R",
+      "posicion_letra": "final",
+      "palabra": "tractor",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál termina con R? Tocá el dibujo.",
+      "respuesta_esperada": "tractor",
+      "variantes_validas": ["tractor", "r", "erre"],
+      "pista": "Buscá el dibujo cuyo nombre termina con el sonido 'rrr'.",
+      "opciones": [
+        {"etiqueta": "tractor", "emoji": "🚜", "correcta": true},
+        {"etiqueta": "pato",    "emoji": "🦆", "correcta": false},
+        {"etiqueta": "luna",    "emoji": "🌙", "correcta": false}
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    }
+  ]
+}

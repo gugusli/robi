@@ -1,0 +1,142 @@
+{
+  "letra": "U",
+  "actividades": [
+    {
+      "id": "u_uva_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "U",
+      "posicion_letra": "inicio",
+      "palabra": "uva",
+      "palabra_incompleta": "_va",
+      "imagen": "uva.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "u",
+      "variantes_validas": ["uv", "u"],
+      "pista": "Hacés los labios como si soplaras una velita y sale 'uuu'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "u_uno_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "U",
+      "posicion_letra": "inicio",
+      "palabra": "uno",
+      "palabra_incompleta": "_no",
+      "imagen": "uno.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "u",
+      "variantes_validas": ["un", "u"],
+      "pista": "La U hace el sonido 'uuu'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "u_uniforme_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "U",
+      "posicion_letra": "inicio",
+      "palabra": "uniforme",
+      "palabra_incompleta": "_niforme",
+      "imagen": "uniforme.png",
+      "pregunta": "¿Con qué letra empieza 'uniforme'?",
+      "respuesta_esperada": "u",
+      "variantes_validas": ["un", "u"],
+      "pista": "Decí despacio: 'uuu-niforme'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "u_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "U",
+      "posicion_letra": "inicio",
+      "palabra": "uva",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con U? Tocá el dibujo.",
+      "respuesta_esperada": "uva",
+      "variantes_validas": ["uva", "uv"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'uuu'.",
+      "opciones": [
+        {
+          "etiqueta": "uva",
+          "emoji": "🍇",
+          "correcta": true
+        },
+        {
+          "etiqueta": "perro",
+          "emoji": "🐶",
+          "correcta": false
+        },
+        {
+          "etiqueta": "casa",
+          "emoji": "🏠",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "u_uva_02",
+      "tipo": "silaba",
+      "letra_foco": "U",
+      "posicion_letra": "inicio",
+      "palabra": "uva",
+      "palabra_incompleta": "_va",
+      "imagen": "uva.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? U…",
+      "respuesta_esperada": "u",
+      "variantes_validas": ["u", "uv"],
+      "pista": "Decí 'uuu-va'. La primera parte es solo 'u'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "u_urraca_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "U",
+      "posicion_letra": "inicio",
+      "palabra": "urraca",
+      "palabra_incompleta": "_rraca",
+      "imagen": "urraca.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "u",
+      "variantes_validas": ["ur", "u"],
+      "pista": "Empieza igual que 'uva' y 'uno'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "u_uva_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "U",
+      "posicion_letra": "inicio",
+      "palabra": "uva",
+      "palabra_incompleta": "___",
+      "imagen": "uva.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "uva",
+      "variantes_validas": ["uva"],
+      "pista": "Es una fruta pequeña y redonda que crece en racimos.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "u_universo_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "U",
+      "posicion_letra": "inicio",
+      "palabra": "universo",
+      "palabra_incompleta": "_niverso",
+      "imagen": "universo.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "u",
+      "variantes_validas": ["un", "u"],
+      "pista": "Es la misma letra que en 'uva' y 'uno'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

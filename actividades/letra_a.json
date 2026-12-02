@@ -1,0 +1,142 @@
+{
+  "letra": "A",
+  "actividades": [
+    {
+      "id": "a_avion_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "A",
+      "posicion_letra": "inicio",
+      "palabra": "avión",
+      "palabra_incompleta": "_vión",
+      "imagen": "avion.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["av", "a", "a"],
+      "pista": "Abrís bien la boca y sale el sonido 'aaa'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "a_abeja_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "A",
+      "posicion_letra": "inicio",
+      "palabra": "abeja",
+      "palabra_incompleta": "_beja",
+      "imagen": "abeja.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["ab", "a"],
+      "pista": "La A hace el sonido 'aaa'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "a_arbol_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "A",
+      "posicion_letra": "inicio",
+      "palabra": "árbol",
+      "palabra_incompleta": "_rbol",
+      "imagen": "arbol.png",
+      "pregunta": "¿Con qué letra empieza 'árbol'?",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["ar", "a"],
+      "pista": "Decí despacio: 'aaa-rbol'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "a_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "A",
+      "posicion_letra": "inicio",
+      "palabra": "araña",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con A? Tocá el dibujo.",
+      "respuesta_esperada": "araña",
+      "variantes_validas": ["araña", "ar"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'aaa'.",
+      "opciones": [
+        {
+          "etiqueta": "araña",
+          "emoji": "🕷️",
+          "correcta": true
+        },
+        {
+          "etiqueta": "perro",
+          "emoji": "🐶",
+          "correcta": false
+        },
+        {
+          "etiqueta": "mesa",
+          "emoji": "🪑",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "a_abeja_02",
+      "tipo": "silaba",
+      "letra_foco": "A",
+      "posicion_letra": "inicio",
+      "palabra": "abeja",
+      "palabra_incompleta": "_beja",
+      "imagen": "abeja.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? A…",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["a", "ab"],
+      "pista": "Decí 'aaa-be-ja'. La primera parte es solo 'a'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "a_agua_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "A",
+      "posicion_letra": "inicio",
+      "palabra": "agua",
+      "palabra_incompleta": "_gua",
+      "imagen": "agua.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["ag", "a"],
+      "pista": "Empieza igual que 'avión' y 'árbol'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "a_avion_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "A",
+      "posicion_letra": "inicio",
+      "palabra": "avión",
+      "palabra_incompleta": "_____",
+      "imagen": "avion.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "avión",
+      "variantes_validas": ["avion", "avión"],
+      "pista": "Vuela por el cielo y lleva personas de un lugar a otro.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "a_ambulancia_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "A",
+      "posicion_letra": "inicio",
+      "palabra": "ambulancia",
+      "palabra_incompleta": "_mbulancia",
+      "imagen": "ambulancia.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este vehículo?",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["am", "a"],
+      "pista": "Es la misma letra que en 'avión' y 'árbol'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

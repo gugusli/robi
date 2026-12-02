@@ -1,0 +1,78 @@
+# ─────────────────────────────────────────────────────────────────────────
+# .gitignore para Robi
+# ─────────────────────────────────────────────────────────────────────────
+
+# Python — bytecode y caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ─────────────────────────────────────────────────────────────────────────
+# Datos de runtime — NO commitear
+# ─────────────────────────────────────────────────────────────────────────
+
+# Estado compartido entre main.py y robi_web.py
+# (se regenera en cada sesión, contiene datos de la actividad en curso)
+estado_actual.json
+estado_actual.json.tmp
+nombre_pendiente.json
+nombre_pendiente.json.tmp
+
+# Respuesta del chico en modo texto (la escribe el frontend, la lee voz.py)
+respuesta_pendiente.json
+
+# Modelo de Vosk (~40 MB) — se descarga, no se versiona.
+#   curl -4 -LO https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip
+#   unzip vosk-model-small-es-0.42.zip && mv vosk-model-small-es-0.42 vosk-model-es
+vosk-model-es/
+vosk-model-*.zip
+
+# Backup de las imágenes originales antes de normalizarlas.
+# Se conserva en disco por si hay que rehacer la normalización, pero no
+# se versiona (son 2,2 MB duplicados).
+actividades/imagenes_backup/
+
+# Sesiones de chicos — dato personal, no va al repo
+# (mantenemos el .gitkeep para conservar la carpeta)
+sesiones/*.json
+!sesiones/.gitkeep
+
+# Variables de entorno con API keys
+.env
+.env.local
+.env.*.local
+
+# Configuración y mute — se generan en runtime (panel docente)
+config.json
+config.json.tmp
+mute.json
+mute.json.tmp
+
+# Logs
+*.log
+
+# Imágenes originales descartadas al migrar a ARASAAC (respaldo)
+actividades/imagenes_descartadas/

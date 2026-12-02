@@ -1,0 +1,70 @@
+{
+  "letra": "O",
+  "actividades": [
+    {
+      "id": "o_gato_final_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "O",
+      "posicion_letra": "final",
+      "palabra": "gato",
+      "palabra_incompleta": "gat_",
+      "imagen": "gato.png",
+      "pregunta": "¿Con qué letra termina esta palabra?",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["o"],
+      "pista": "Escuchá el final: 'ga-tooo'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "o_sapo_final_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "O",
+      "posicion_letra": "final",
+      "palabra": "sapo",
+      "palabra_incompleta": "sap_",
+      "imagen": "sapo.png",
+      "pregunta": "¿Qué letra le falta al final de esta palabra?",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["o"],
+      "pista": "Escuchá el final: 'sa-pooo'. ¿Qué letra es esa?",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "o_telescopio_final_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "O",
+      "posicion_letra": "final",
+      "palabra": "telescopio",
+      "palabra_incompleta": "telescopi_",
+      "imagen": "telescopio.png",
+      "pregunta": "¿Con qué letra termina 'telescopio'?",
+      "respuesta_esperada": "o",
+      "variantes_validas": ["o"],
+      "pista": "Escuchá el final: 'te-les-co-piooo'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "o_discrimina_final_01",
+      "tipo": "discriminacion",
+      "letra_foco": "O",
+      "posicion_letra": "final",
+      "palabra": "globo",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál termina con O? Tocá el dibujo.",
+      "respuesta_esperada": "globo",
+      "variantes_validas": ["globo", "o"],
+      "pista": "Buscá el dibujo cuyo nombre termina con el sonido 'ooo'.",
+      "opciones": [
+        {"etiqueta": "globo", "emoji": "🎈", "correcta": true},
+        {"etiqueta": "luna",  "emoji": "🌙", "correcta": false},
+        {"etiqueta": "pez",   "emoji": "🐟", "correcta": false}
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robi — Panel docente</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════════════
+   ROBI — Panel de la docente.
+   Progreso por alumno, asignación de grupo pedagógico (A/B/C) y
+   configuración de Robi (actividades por sesión, límite diario,
+   velocidad de voz, ngrok, mute).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --robi-azul:     #4ECDC4;
+  --robi-violeta:  #A06CD5;
+  --robi-amarillo: #FFD23F;
+  --robi-naranja:  #FF9F1C;
+  --robi-rosa:     #FF6B6B;
+  --robi-verde:    #06D6A0;
+  --tinta:         #2D1B69;
+  --tinta-clarita: #5B4B8A;
+  --blanco:        #FFFFFF;
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 32px;
+  --sombra-md: 5px 5px 0 var(--tinta);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Comic Neue", "Comic Sans MS", "Nunito", system-ui, sans-serif;
+  background: linear-gradient(135deg, #FF6B6B, #FF9F1C, #FFD23F, #06D6A0, #4ECDC4, #A06CD5);
+  background-attachment: fixed;
+  color: var(--tinta);
+  min-height: 100vh;
+  padding: clamp(12px, 2vw, 28px);
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--blanco);
+  border: 5px solid var(--tinta);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sombra-md);
+  padding: 14px 22px;
+}
+
+.cabecera h1 {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 900;
+}
+
+.cabecera .enlaces {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.95em;
+  padding: 8px 16px;
+  background: var(--blanco);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--tinta);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform var(--t-rapida), box-shadow var(--t-rapida), background var(--t-rapida);
+}
+
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--tinta); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tinta); }
+
+.btn.principal { background: var(--tinta); color: var(--blanco); }
+.btn.principal:hover { background: var(--robi-violeta); }
+.btn.finalizar { background: var(--robi-rosa); color: var(--tinta); }
+.btn.finalizar:hover { background: #ff8585; }
+
+.btn.mute-activo { background: var(--tinta); color: var(--blanco); }
+
+.tarjeta {
+  background: var(--blanco);
+  border: 5px solid var(--tinta);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sombra-md);
+  padding: 18px 22px;
+}
+
+.tarjeta h2 {
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 900;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── Tabla de alumnos ─── */
+.tabla-alumnos {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-alumnos th,
+.tabla-alumnos td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px dashed rgba(45, 27, 105, 0.18);
+  font-size: clamp(13px, 1.5vw, 17px);
+  vertical-align: middle;
+}
+
+.tabla-alumnos th {
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  color: var(--tinta-clarita);
+}
+
+.tabla-alumnos tr:last-child td { border-bottom: none; }
+
+.celda-alumno {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 1.05em;
+}
+
+.celda-alumno .foto {
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+.grupo-select {
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1em;
+  padding: 6px 10px;
+  border: 3px solid var(--tinta);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.grupo-select.grupo-A { background: #E9F7EF; }
+.grupo-select.grupo-B { background: #FFF8DC; }
+.grupo-select.grupo-C { background: #FDECEA; }
+
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid rgba(45, 27, 105, 0.25);
+  font-size: 0.78em;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.chip.ok   { background: #D8F5E8; border-color: var(--robi-verde); }
+.chip.ko   { background: #FDE2E2; border-color: var(--robi-rosa); }
+.chip.rev  { background: #FFF3C4; border-color: var(--robi-amarillo); }
+
+/* Detalle por letra (expansion) */
+.detalle-letras {
+  display: none;
+  background: rgba(78, 205, 196, 0.08);
+  border-top: 2px dashed rgba(45, 27, 105, 0.18);
+  padding: 10px 12px;
+  font-size: 0.9em;
+}
+
+.detalle-letras.abierto { display: table-row; }
+
+.detalle-letras .letras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detalle-letras .letra-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  border: 2px solid rgba(45, 27, 105, 0.3);
+  background: var(--blanco);
+  font-weight: 800;
+  min-width: 84px;
+}
+
+.detalle-letras .letra-chip .letra-titulo {
+  font-size: 1.1em;
+  color: var(--robi-violeta);
+}
+
+.detalle-letras .letra-chip b { color: var(--tinta); }
+
+.celda-mute { text-align: center; }
+
+.btn-detalle {
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.8em;
+  padding: 4px 10px;
+  border: 3px solid var(--tinta);
+  border-radius: 10px;
+  background: var(--blanco);
+  cursor: pointer;
+}
+
+.btn-detalle:hover { background: var(--robi-amarillo); }
+
+/* ─── Configuración ─── */
+.form-config {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 22px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.85em;
+  margin-bottom: 6px;
+  color: var(--tinta-clarita);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.campo select,
+.campo input[type="number"] {
+  width: 100%;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1em;
+  padding: 8px 12px;
+  border: 3px solid var(--tinta);
+  border-radius: var(--r-sm);
+  background: var(--blanco);
+  color: var(--tinta);
+}
+
+.campo .ayuda {
+  font-size: 0.78em;
+  font-weight: 600;
+  opacity: 0.65;
+  margin-top: 4px;
+}
+
+.campo-nocheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.campo-nocheck input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--tinta);
+  cursor: pointer;
+}
+
+.estado-guardado {
+  display: none;
+  margin-top: 14px;
+  background: #D8F5E8;
+  border: 3px solid var(--robi-verde);
+  color: var(--tinta);
+  font-weight: 800;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+}
+
+.estado-guardado.visible { display: block; }
+
+/* ─── Mensaje cuando no hay alumnos ─── */
+.vacio {
+  padding: 20px 0;
+  text-align: center;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .tabla-alumnos th { display: none; }
+  .tabla-alumnos td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px dashed rgba(45, 27, 105, 0.18);
+  }
+  .tabla-alumnos td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    color: var(--tinta-clarita);
+    font-size: 0.74em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .tabla-alumnos tr { display: block; margin-bottom: 14px; border: 3px solid var(--tinta); border-radius: var(--r-sm); padding: 8px; background: rgba(255,255,255,0.5); }
+  .tabla-alumnos tr:last-child { border-bottom: 3px solid var(--tinta); }
+  .tabla-alumnos td.celda-mute { text-align: left; }
+  .tabla-alumnos .grupo-select { max-width: 68%; }
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+
+  <div class="cabecera">
+    <h1>🛠️ Panel docente — Robi</h1>
+    <div class="enlaces">
+      <a class="btn" href="/">👀 Ver pantalla del chico</a>
+      <button class="btn" id="btn-mute-panel" onclick="toggleMute()">🔊 Sonido activado</button>
+    </div>
+  </div>
+
+  <!-- ─── Progreso por alumno ─── -->
+  <div class="tarjeta">
+    <h2>📊 Progreso de los alumnos</h2>
+    <table class="tabla-alumnos" id="tabla-alumnos">
+      <thead>
+        <tr>
+          <th>Alumno</th>
+          <th>Grupo</th>
+          <th>Sesiones hoy</th>
+          <th>Aciertos</th>
+          <th>Fallos</th>
+          <th>Reveladas</th>
+          <th>Última sesión</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-alumnos">
+        <tr><td colspan="8" class="vacio">Cargando alumnos…</td></tr>
+      </tbody>
+    </table>
+    <p class="vacio" id="sin-alumnos" style="display:none;">
+      Todavía no hay alumnos. Pedile a cada chico que empiece una sesión
+      desde la pantalla de Robi y vuelva a este panel.
+    </p>
+  </div>
+
+  <!-- ─── Recuperación de una interacción abandonada ─── -->
+  <div class="tarjeta">
+    <h2>↩️ Recuperar la pantalla</h2>
+    <p style="margin-bottom:14px;">Si una persona se alejó mientras Robi esperaba, finalizá esa interacción para que pueda empezar otra. No se registra una respuesta ni se borra el progreso.</p>
+    <button class="btn finalizar" id="btn-finalizar-interaccion" onclick="finalizarInteraccion()">Finalizar interacción actual</button>
+    <div class="estado-guardado" id="estado-finalizacion" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- ─── Configuración ─── -->
+  <div class="tarjeta">
+    <h2>⚙️ Configuración de Robi</h2>
+    <div class="form-config">
+      <div class="campo">
+        <label for="cfg-actividades">Actividades por sesión</label>
+        <input type="number" id="cfg-actividades" min="1" max="10" value="5">
+        <div class="ayuda">Cantidad de actividades (1 a 10). Default: 5.</div>
+      </div>
+
+      <div class="campo">
+        <label for="cfg-limite">Límite de sesiones diarias</label>
+        <input type="number" id="cfg-limite" min="0" max="10" value="0">
+        <div class="ayuda">0 = sin límite. 1 a 3 = tope por día y por chico.</div>
+      </div>
+
+      <div class="campo">
+        <label for="cfg-velocidad">Velocidad de la voz de Robi</label>
+        <select id="cfg-velocidad">
+          <option value="0">Normal</option>
+          <option value="-2">Lenta (infantil)</option>
+          <option value="-3">Muy lenta</option>
+        </select>
+        <div class="ayuda">Se aplica en la próxima sesión.</div>
+      </div>
+
+      <div class="campo">
+        <label for="cfg-ngrok-card">Acceso externo</label>
+        <label class="campo-nocheck">
+          <input type="checkbox" id="cfg-ngrok">
+          Usar túnel ngrok (solo demo)
+        </label>
+        <div class="ayuda">En el aula se usa la red Wi-Fi local, sin ngrok.</div>
+      </div>
+    </div>
+    <div style="margin-top:18px;">
+      <button class="btn principal" onclick="guardarConfig()">💾 Guardar configuración</button>
+    </div>
+    <div class="estado-guardado" id="estado-guardado">Configuración guardada ✔</div>
+  </div>
+
+  <div class="tarjeta" style="text-align:center; opacity:0.8; font-weight:700;">
+    Tips: tecla <b>D</b> en la pantalla del chico abre la barra docente oculta.
+    Se configura el grupo pedagógico desde este panel (es el que determina la
+    dificultad de las actividades: A = desafío, B = estándar, C = más ayuda).
+  </div>
+
+</div>
+
+<script>
+/* ─── Datos ──────────────────────────────────────────────────────────────── */
+let _muted = false;
+
+const emojis = ['🧒', '👧', '👦', '👶', '🧑', '👩', '👨', '🧑🎤'];
+
+function fotoAlumno(nombre) {
+  let h = 0;
+  for (const c of nombre) h = (h * 31 + (c.codePointAt(0) || 0)) % 997;
+  return emojis[h % emojis.length];
+}
+
+/* ─── Alumnos ────────────────────────────────────────────────────────────── */
+async function cargarAlumnos() {
+  const cuerpo = document.getElementById('cuerpo-alumnos');
+  const sinAlumnos = document.getElementById('sin-alumnos');
+  try {
+    const r = await fetch('/api/docente/alumnos', { cache: 'no-store' });
+    const data = await r.json();
+    const alumnos = (data.alumnos || []).filter(a => a.nombre && a.nombre.trim());
+    sinAlumnos.style.display = alumnos.length ? 'none' : 'block';
+
+    if (!alumnos.length) {
+      cuerpo.innerHTML = '<tr><td colspan="8" class="vacio">Sin alumnos todavía.</td></tr>';
+      return;
+    }
+
+    cuerpo.innerHTML = alumnos.map((a, i) => {
+      const stats = a.stats || {};
+      const correctas = stats.correctas || 0;
+      const incorrectas = stats.incorrectas || 0;
+      const reveladas = stats.reveladas || 0;
+      const total = stats.total || 0;
+      const sesionesHoy = (a.sesiones_por_dia || {})[new Date().toISOString().slice(0, 10)] || 0;
+      const ultima = a.ultima_sesion ? new Date(a.ultima_sesion).toLocaleString('es-AR', {
+        day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+      }) : '—';
+
+      const letras = Object.entries(stats.por_letra || {}).map(([letra, d]) => `
+        <span class="letra-chip">
+          <span class="letra-titulo">Letra ${escapeHtml(letra)}</span>
+          <span>✅ <b>${d.correctas || 0}</b> · ❌ <b>${d.incorrectas || 0}</b> · 💡 <b>${d.reveladas || 0}</b></span>
+        </span>
+      `).join('');
+
+      return `
+        <tr>
+          <td data-label="Alumno"><span class="celda-alumno"><span class="foto">${fotoAlumno(a.nombre)}</span>${escapeHtml(a.nombre)}</span></td>
+          <td data-label="Grupo">
+            <select class="grupo-select grupo-${escapeHtml(a.grupo) || 'B'}" onchange="cambiarGrupo('${escaparComillas(a.nombre)}', this.value)">
+              <option value="A" ${a.grupo === 'A' ? 'selected' : ''}>A — desafío</option>
+              <option value="B" ${a.grupo === 'B' ? 'selected' : ''}>B — estándar</option>
+              <option value="C" ${a.grupo === 'C' ? 'selected' : ''}>C — más ayuda</option>
+            </select>
+          </td>
+          <td data-label="Sesiones hoy">${sesionesHoy}</td>
+          <td data-label="Aciertos"><span class="chip ok">${correctas}</span> / ${total}</td>
+          <td data-label="Fallos"><span class="chip ko">${incorrectas}</span></td>
+          <td data-label="Reveladas"><span class="chip rev">${reveladas}</span></td>
+          <td data-label="Última sesión">${escapeHtml(ultima)}</td>
+          <td class="celda-mute" data-label="Detalle">
+            ${letras ? `<button class="btn-detalle" onclick="toggleDetalle(${i})">📖 Detalle</button>` : ''}
+          </td>
+        </tr>
+        <tr class="detalle-letras" id="detalle-${i}">
+          <td colspan="8"><div class="letras">${letras || '<span class="vacio">Sin actividad por letra todavía.</span>'}</div></td>
+        </tr>
+      `;
+    }).join('');
+  } catch (e) {
+    cuerpo.innerHTML = '<tr><td colspan="8" class="vacio">Error al cargar alumnos.</td></tr>';
+  }
+}
+
+function toggleDetalle(i) {
+  document.getElementById('detalle-' + i).classList.toggle('abierto');
+}
+
+async function cambiarGrupo(nombre, grupo) {
+  try {
+    const r = await fetch('/api/docente/alumnos/' + encodeURIComponent(nombre) + '/grupo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ grupo })
+    });
+    const data = await r.json();
+    if (r.ok) {
+      const sel = document.querySelector(`select[onchange="cambiarGrupo('${escaparComillas(nombre)}', this.value)"]`);
+      if (sel) { sel.className = 'grupo-select grupo-' + data.grupo; }
+    }
+  } catch (e) { /* sin red */ }
+}
+
+/* ─── Configuración ──────────────────────────────────────────────────────── */
+async function cargarConfig() {
+  try {
+    const r = await fetch('/api/config', { cache: 'no-store' });
+    const cfg = await r.json();
+    document.getElementById('cfg-actividades').value = cfg.actividades_por_sesion ?? 5;
+    document.getElementById('cfg-limite').value = cfg.limite_sesiones_diarias ?? 0;
+    document.getElementById('cfg-velocidad').value = String(cfg.velocidad_tts ?? 0);
+    document.getElementById('cfg-ngrok').checked = !!cfg.ngrok;
+  } catch (e) { /* config no disponible aún */ }
+}
+
+async function guardarConfig() {
+  const est = document.getElementById('estado-guardado');
+  const cfg = {
+    actividades_por_sesion: parseInt(document.getElementById('cfg-actividades').value, 10) || 5,
+    limite_sesiones_diarias: parseInt(document.getElementById('cfg-limite').value, 10) || 0,
+    velocidad_tts: parseInt(document.getElementById('cfg-velocidad').value, 10) || 0,
+    ngrok: document.getElementById('cfg-ngrok').checked,
+  };
+  try {
+    const r = await fetch('/api/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cfg)
+    });
+    if (r.ok) {
+      est.textContent = 'Configuración guardada ✔';
+      est.className = 'estado-guardado visible';
+      setTimeout(() => { est.className = 'estado-guardado'; }, 2500);
+    }
+  } catch (e) { /* sin red */ }
+}
+
+async function finalizarInteraccion() {
+  if (!window.confirm('¿Finalizar la interacción actual sin registrar una respuesta?')) return;
+  const boton = document.getElementById('btn-finalizar-interaccion');
+  const estado = document.getElementById('estado-finalizacion');
+  boton.disabled = true;
+  estado.textContent = 'Solicitando finalizar la interacción…';
+  estado.className = 'estado-guardado visible';
+  try {
+    const r = await fetch('/api/docente/finalizar', { method: 'POST' });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'No se pudo finalizar la interacción.');
+    estado.textContent = 'Solicitud recibida. Esperá a que la pantalla de Robi vuelva a la bienvenida.';
+  } catch (e) {
+    estado.textContent = e.message || 'No se pudo conectar con Robi.';
+  } finally {
+    boton.disabled = false;
+  }
+}
+
+/* ─── Mute ───────────────────────────────────────────────────────────────── */
+async function toggleMute() {
+  _muted = !_muted;
+  const btn = document.getElementById('btn-mute-panel');
+  btn.textContent = _muted ? '🔇 Robi silenciado' : '🔊 Sonido activado';
+  btn.classList.toggle('mute-activo', _muted);
+  try {
+    await fetch('/api/mute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ muted: _muted })
+    });
+  } catch (e) { /* sin red */ }
+}
+
+async function sincronizarMute() {
+  try {
+    const r = await fetch('/api/mute', { cache: 'no-store' });
+    const data = await r.json();
+    _muted = !!data.muted;
+    const btn = document.getElementById('btn-mute-panel');
+    btn.textContent = _muted ? '🔇 Robi silenciado' : '🔊 Sonido activado';
+    btn.classList.toggle('mute-activo', _muted);
+  } catch (e) { /* sin servidor */ }
+}
+
+/* ─── Helpers / arranque ─────────────────────────────────────────────────── */
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function escaparComillas(s) {
+  return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+sincronizarMute();
+cargarAlumnos();
+cargarConfig();
+setInterval(cargarAlumnos, 15000);
+</script>
+</body>
+</html>

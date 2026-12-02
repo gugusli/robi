@@ -1,0 +1,142 @@
+{
+  "letra": "G",
+  "actividades": [
+    {
+      "id": "g_gato_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "G",
+      "posicion_letra": "inicio",
+      "palabra": "gato",
+      "palabra_incompleta": "_ato",
+      "imagen": "gato.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "g",
+      "variantes_validas": ["ga", "g", "ge"],
+      "pista": "El sonido viene de la garganta, suave: 'ggg'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "g_globo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "G",
+      "posicion_letra": "inicio",
+      "palabra": "globo",
+      "palabra_incompleta": "_lobo",
+      "imagen": "globo.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "g",
+      "variantes_validas": ["gl", "g", "ge"],
+      "pista": "La G hace el sonido 'ggg'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "g_gallina_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "G",
+      "posicion_letra": "inicio",
+      "palabra": "gallina",
+      "palabra_incompleta": "_allina",
+      "imagen": "gallina.png",
+      "pregunta": "¿Con qué letra empieza 'gallina'?",
+      "respuesta_esperada": "g",
+      "variantes_validas": ["ga", "g", "ge"],
+      "pista": "Decí despacio: 'ggg-allina'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "g_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "G",
+      "posicion_letra": "inicio",
+      "palabra": "gato",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con G? Tocá el dibujo.",
+      "respuesta_esperada": "gato",
+      "variantes_validas": ["gato", "ga"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'ggg'.",
+      "opciones": [
+        {
+          "etiqueta": "gato",
+          "emoji": "🐱",
+          "correcta": true
+        },
+        {
+          "etiqueta": "pelota",
+          "emoji": "⚽",
+          "correcta": false
+        },
+        {
+          "etiqueta": "mesa",
+          "emoji": "🪑",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "g_gato_02",
+      "tipo": "silaba",
+      "letra_foco": "G",
+      "posicion_letra": "inicio",
+      "palabra": "gato",
+      "palabra_incompleta": "_to",
+      "imagen": "gato.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Ga…",
+      "respuesta_esperada": "ga",
+      "variantes_validas": ["ga"],
+      "pista": "Decí 'ggg-aaa-to'. La primera parte, junta, es 'ga'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "g_gorila_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "G",
+      "posicion_letra": "inicio",
+      "palabra": "gorila",
+      "palabra_incompleta": "_orila",
+      "imagen": "gorila.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "g",
+      "variantes_validas": ["go", "g", "ge"],
+      "pista": "Empieza igual que 'gato' y 'gallina'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "g_gato_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "G",
+      "posicion_letra": "inicio",
+      "palabra": "gato",
+      "palabra_incompleta": "____",
+      "imagen": "gato.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "gato",
+      "variantes_validas": ["gato"],
+      "pista": "Es un animal que maúlla y le gustan mucho los ratones.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "g_girasol_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "G",
+      "posicion_letra": "inicio",
+      "palabra": "girasol",
+      "palabra_incompleta": "_irasol",
+      "imagen": "girasol.png",
+      "pregunta": "¿Con qué letra empieza el nombre de esta flor?",
+      "respuesta_esperada": "g",
+      "variantes_validas": ["gi", "g", "ge"],
+      "pista": "Es la misma letra que en 'gato' y 'globo'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

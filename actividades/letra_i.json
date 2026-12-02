@@ -1,0 +1,142 @@
+{
+  "letra": "I",
+  "actividades": [
+    {
+      "id": "i_iglesia_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "I",
+      "posicion_letra": "inicio",
+      "palabra": "iglesia",
+      "palabra_incompleta": "_glesia",
+      "imagen": "iglesia.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "i",
+      "variantes_validas": ["ig", "i"],
+      "pista": "Estirás los labios como si sonrieras y sale 'iii'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "i_imán_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "I",
+      "posicion_letra": "inicio",
+      "palabra": "imán",
+      "palabra_incompleta": "_mán",
+      "imagen": "iman.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "i",
+      "variantes_validas": ["im", "i"],
+      "pista": "La I hace el sonido 'iii'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "i_isla_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "I",
+      "posicion_letra": "inicio",
+      "palabra": "isla",
+      "palabra_incompleta": "_sla",
+      "imagen": "isla.png",
+      "pregunta": "¿Con qué letra empieza 'isla'?",
+      "respuesta_esperada": "i",
+      "variantes_validas": ["is", "i"],
+      "pista": "Decí despacio: 'iii-sla'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "i_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "I",
+      "posicion_letra": "inicio",
+      "palabra": "iglú",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con I? Tocá el dibujo.",
+      "respuesta_esperada": "iglú",
+      "variantes_validas": ["iglú", "iglu", "ig"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'iii'.",
+      "opciones": [
+        {
+          "etiqueta": "iglú",
+          "emoji": "🏔️",
+          "correcta": true
+        },
+        {
+          "etiqueta": "flor",
+          "emoji": "🌸",
+          "correcta": false
+        },
+        {
+          "etiqueta": "mesa",
+          "emoji": "🪑",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "i_isla_02",
+      "tipo": "silaba",
+      "letra_foco": "I",
+      "posicion_letra": "inicio",
+      "palabra": "isla",
+      "palabra_incompleta": "_la",
+      "imagen": "isla.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Is…",
+      "respuesta_esperada": "is",
+      "variantes_validas": ["is"],
+      "pista": "Decí 'iii-sss-la'. La primera parte, junta, es 'is'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "i_insecto_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "I",
+      "posicion_letra": "inicio",
+      "palabra": "insecto",
+      "palabra_incompleta": "_nsecto",
+      "imagen": "insecto.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "i",
+      "variantes_validas": ["in", "i"],
+      "pista": "Empieza igual que 'isla' y 'imán'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "i_iglesia_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "I",
+      "posicion_letra": "inicio",
+      "palabra": "iglesia",
+      "palabra_incompleta": "_______",
+      "imagen": "iglesia.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "iglesia",
+      "variantes_validas": ["iglesia"],
+      "pista": "Es un edificio grande con campanario donde va mucha gente los domingos.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "i_instrumento_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "I",
+      "posicion_letra": "inicio",
+      "palabra": "instrumento",
+      "palabra_incompleta": "_nstrumento",
+      "imagen": "instrumento.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "i",
+      "variantes_validas": ["in", "i"],
+      "pista": "Es la misma letra que en 'isla' e 'imán'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

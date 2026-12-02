@@ -1,0 +1,142 @@
+{
+  "letra": "X",
+  "actividades": [
+    {
+      "id": "x_xilofono_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "X",
+      "posicion_letra": "inicio",
+      "palabra": "xilófono",
+      "palabra_incompleta": "_ilófono",
+      "imagen": "xilofono.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "x",
+      "variantes_validas": ["xi", "x", "equis"],
+      "pista": "La X puede sonar como 's' al principio de una palabra, como en 'xilófono'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "x_xenofonte_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "X",
+      "posicion_letra": "inicio",
+      "palabra": "xilófono",
+      "palabra_incompleta": "_ilofono",
+      "imagen": "xilofono.png",
+      "pregunta": "¿Qué letra le falta al principio de 'xilófono'?",
+      "respuesta_esperada": "x",
+      "variantes_validas": ["xi", "x", "equis"],
+      "pista": "Esta letra se llama 'equis'. ¿Cuál es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "x_xilofono_01b",
+      "tipo": "completar_palabra",
+      "letra_foco": "X",
+      "posicion_letra": "inicio",
+      "palabra": "xilófono",
+      "palabra_incompleta": "_ilófono",
+      "imagen": "xilofono.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este instrumento?",
+      "respuesta_esperada": "x",
+      "variantes_validas": ["xi", "x", "equis"],
+      "pista": "Decí despacio: 'xi-ló-fo-no'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "x_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "X",
+      "posicion_letra": "inicio",
+      "palabra": "xilófono",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con X? Tocá el dibujo.",
+      "respuesta_esperada": "xilófono",
+      "variantes_validas": ["xilófono", "xilofono", "xi"],
+      "pista": "La X se llama 'equis'. Buscá el instrumento musical que empieza con X.",
+      "opciones": [
+        {
+          "etiqueta": "xilófono",
+          "emoji": "🎵",
+          "correcta": true
+        },
+        {
+          "etiqueta": "guitarra",
+          "emoji": "🎸",
+          "correcta": false
+        },
+        {
+          "etiqueta": "tambor",
+          "emoji": "🥁",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "x_xilofono_02",
+      "tipo": "silaba",
+      "letra_foco": "X",
+      "posicion_letra": "inicio",
+      "palabra": "xilófono",
+      "palabra_incompleta": "_lófono",
+      "imagen": "xilofono.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Xi…",
+      "respuesta_esperada": "xi",
+      "variantes_validas": ["xi"],
+      "pista": "Decí 'xi-ló-fo-no'. La primera parte es 'xi'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "x_xilofono_02b",
+      "tipo": "completar_palabra",
+      "letra_foco": "X",
+      "posicion_letra": "inicio",
+      "palabra": "xilófono",
+      "palabra_incompleta": "_ilofono",
+      "imagen": "xilofono.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "x",
+      "variantes_validas": ["xi", "x", "equis"],
+      "pista": "Empieza con la letra que se llama 'equis'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "x_xilofono_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "X",
+      "posicion_letra": "inicio",
+      "palabra": "xilófono",
+      "palabra_incompleta": "________",
+      "imagen": "xilofono.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "xilófono",
+      "variantes_validas": ["xilófono", "xilofono"],
+      "pista": "Es un instrumento musical con barritas de madera que se tocan con un palito.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "x_examen_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "X",
+      "posicion_letra": "medio",
+      "palabra": "examen",
+      "palabra_incompleta": "e_amen",
+      "imagen": "examen.png",
+      "pregunta": "¿Qué letra falta en el medio de esta palabra?",
+      "respuesta_esperada": "x",
+      "variantes_validas": ["x", "equis"],
+      "pista": "En 'examen' la X está en el medio y suena 'gs'. Es la letra 'equis'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

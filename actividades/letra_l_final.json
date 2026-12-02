@@ -1,0 +1,70 @@
+{
+  "letra": "L",
+  "actividades": [
+    {
+      "id": "l_sol_final_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "L",
+      "posicion_letra": "final",
+      "palabra": "sol",
+      "palabra_incompleta": "so_",
+      "imagen": "sol.png",
+      "pregunta": "¿Con qué letra termina esta palabra?",
+      "respuesta_esperada": "l",
+      "variantes_validas": ["l", "ele", "el"],
+      "pista": "Escuchá el final: 'so-lll'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "l_arbol_final_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "L",
+      "posicion_letra": "final",
+      "palabra": "árbol",
+      "palabra_incompleta": "árbo_",
+      "imagen": "arbol.png",
+      "pregunta": "¿Qué letra le falta al final de esta palabra?",
+      "respuesta_esperada": "l",
+      "variantes_validas": ["l", "ele", "el"],
+      "pista": "Escuchá el final: 'ár-bo-lll'. ¿Qué letra es esa?",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "l_girasol_final_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "L",
+      "posicion_letra": "final",
+      "palabra": "girasol",
+      "palabra_incompleta": "giraso_",
+      "imagen": "girasol.png",
+      "pregunta": "¿Con qué letra termina 'girasol'?",
+      "respuesta_esperada": "l",
+      "variantes_validas": ["l", "ele", "el"],
+      "pista": "Escuchá el final: 'gi-ra-so-lll'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "l_discrimina_final_01",
+      "tipo": "discriminacion",
+      "letra_foco": "L",
+      "posicion_letra": "final",
+      "palabra": "sol",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál termina con L? Tocá el dibujo.",
+      "respuesta_esperada": "sol",
+      "variantes_validas": ["sol", "l", "ele", "el"],
+      "pista": "Buscá el dibujo cuyo nombre termina con el sonido 'lll'.",
+      "opciones": [
+        {"etiqueta": "sol",   "emoji": "☀️", "correcta": true},
+        {"etiqueta": "mesa",  "emoji": "🪑", "correcta": false},
+        {"etiqueta": "perro", "emoji": "🐶", "correcta": false}
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    }
+  ]
+}

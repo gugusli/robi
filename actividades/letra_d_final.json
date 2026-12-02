@@ -1,0 +1,70 @@
+{
+  "letra": "D",
+  "actividades": [
+    {
+      "id": "d_red_final_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "D",
+      "posicion_letra": "final",
+      "palabra": "red",
+      "palabra_incompleta": "re_",
+      "imagen": "red.png",
+      "pregunta": "¿Con qué letra termina esta palabra?",
+      "respuesta_esperada": "d",
+      "variantes_validas": ["d", "de"],
+      "pista": "Escuchá el final: 're-ddd'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "d_pared_final_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "D",
+      "posicion_letra": "final",
+      "palabra": "pared",
+      "palabra_incompleta": "pare_",
+      "imagen": "pared.png",
+      "pregunta": "¿Qué letra le falta al final de esta palabra?",
+      "respuesta_esperada": "d",
+      "variantes_validas": ["d", "de"],
+      "pista": "Escuchá el final: 'pa-re-ddd'. ¿Qué letra es esa?",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "d_cesped_final_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "D",
+      "posicion_letra": "final",
+      "palabra": "césped",
+      "palabra_incompleta": "céspe_",
+      "imagen": "cesped.png",
+      "pregunta": "¿Con qué letra termina 'césped'?",
+      "respuesta_esperada": "d",
+      "variantes_validas": ["d", "de"],
+      "pista": "Escuchá el final: 'cés-pe-ddd'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "d_discrimina_final_01",
+      "tipo": "discriminacion",
+      "letra_foco": "D",
+      "posicion_letra": "final",
+      "palabra": "red",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál termina con D? Tocá el dibujo.",
+      "respuesta_esperada": "red",
+      "variantes_validas": ["red", "d", "de"],
+      "pista": "Buscá el dibujo cuyo nombre termina con el sonido 'ddd'.",
+      "opciones": [
+        {"etiqueta": "red",   "emoji": "🕸️", "correcta": true},
+        {"etiqueta": "gato",  "emoji": "🐱", "correcta": false},
+        {"etiqueta": "avion", "emoji": "✈️", "correcta": false}
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "letra": "Q",
+  "actividades": [
+    {
+      "id": "q_queso_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Q",
+      "posicion_letra": "inicio",
+      "palabra": "queso",
+      "palabra_incompleta": "_ueso",
+      "imagen": "queso.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "q",
+      "variantes_validas": ["qu", "q", "cu", "que"],
+      "pista": "La Q siempre va con 'u' y hace el sonido 'k': 'qu'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "q_quena_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Q",
+      "posicion_letra": "inicio",
+      "palabra": "quena",
+      "palabra_incompleta": "_uena",
+      "imagen": "quena.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "q",
+      "variantes_validas": ["qu", "q", "cu"],
+      "pista": "La Q hace el sonido 'k' y siempre lleva una 'u' detrás. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "q_quiosco_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "Q",
+      "posicion_letra": "inicio",
+      "palabra": "quiosco",
+      "palabra_incompleta": "_uiosco",
+      "imagen": "quiosco.png",
+      "pregunta": "¿Con qué letra empieza 'quiosco'?",
+      "respuesta_esperada": "q",
+      "variantes_validas": ["qu", "q", "cu"],
+      "pista": "Decí despacio: 'qu-osco'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "q_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "Q",
+      "posicion_letra": "inicio",
+      "palabra": "queso",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con Q? Tocá el dibujo.",
+      "respuesta_esperada": "queso",
+      "variantes_validas": ["queso", "qu"],
+      "pista": "La Q siempre va con 'u'. Buscá el dibujo cuya palabra empieza con 'qu'.",
+      "opciones": [
+        {
+          "etiqueta": "queso",
+          "emoji": "🧀",
+          "correcta": true
+        },
+        {
+          "etiqueta": "foca",
+          "emoji": "🦭",
+          "correcta": false
+        },
+        {
+          "etiqueta": "árbol",
+          "emoji": "🌳",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "q_queso_02",
+      "tipo": "silaba",
+      "letra_foco": "Q",
+      "posicion_letra": "inicio",
+      "palabra": "queso",
+      "palabra_incompleta": "_so",
+      "imagen": "queso.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Que…",
+      "respuesta_esperada": "que",
+      "variantes_validas": ["que", "qu"],
+      "pista": "Decí 'que-so'. La primera parte es 'que'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "q_quena_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "Q",
+      "posicion_letra": "inicio",
+      "palabra": "quena",
+      "palabra_incompleta": "_uena",
+      "imagen": "quena.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "q",
+      "variantes_validas": ["qu", "q", "cu"],
+      "pista": "Empieza igual que 'queso'. La Q siempre va con 'u'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "q_queso_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "Q",
+      "posicion_letra": "inicio",
+      "palabra": "queso",
+      "palabra_incompleta": "_____",
+      "imagen": "queso.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "queso",
+      "variantes_validas": ["queso"],
+      "pista": "Es amarillo, va en las pizzas y lo hacen con leche.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "q_quincho_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "Q",
+      "posicion_letra": "inicio",
+      "palabra": "quincho",
+      "palabra_incompleta": "_uincho",
+      "imagen": "quincho.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este lugar?",
+      "respuesta_esperada": "q",
+      "variantes_validas": ["qu", "q", "cu"],
+      "pista": "Es la misma letra que en 'queso'. Acuerdate: Q siempre va con 'u'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "letra": "T",
+  "actividades": [
+    {
+      "id": "t_tren_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "posicion_letra": "inicio",
+      "palabra": "tren",
+      "palabra_incompleta": "_ren",
+      "imagen": "tren.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["tr", "t", "te"],
+      "pista": "La T hace un sonido cortito: 'ttt'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "t_taza_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "posicion_letra": "inicio",
+      "palabra": "taza",
+      "palabra_incompleta": "_aza",
+      "imagen": "taza.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["ta", "t", "te"],
+      "pista": "La T hace el sonido 'ttt'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "t_topo_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "posicion_letra": "inicio",
+      "palabra": "topo",
+      "palabra_incompleta": "_opo",
+      "imagen": "topo.png",
+      "pregunta": "¿Con qué letra empieza 'topo'?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["to", "t", "te"],
+      "pista": "Decí despacio: 'ttt-opo'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "t_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "T",
+      "posicion_letra": "inicio",
+      "palabra": "tren",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con T? Tocá el dibujo.",
+      "respuesta_esperada": "tren",
+      "variantes_validas": ["tren", "tr"],
+      "pista": "Buscá el dibujo que empieza con el sonido 'ttt'.",
+      "opciones": [
+        {
+          "etiqueta": "tren",
+          "emoji": "🚂",
+          "correcta": true
+        },
+        {
+          "etiqueta": "mono",
+          "emoji": "🐵",
+          "correcta": false
+        },
+        {
+          "etiqueta": "gato",
+          "emoji": "🐱",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "t_taza_02",
+      "tipo": "silaba",
+      "letra_foco": "T",
+      "posicion_letra": "inicio",
+      "palabra": "taza",
+      "palabra_incompleta": "_za",
+      "imagen": "taza.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Ta…",
+      "respuesta_esperada": "ta",
+      "variantes_validas": ["ta"],
+      "pista": "Decí 'ttt-aaa-za'. La primera parte, junta, es 'ta'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "t_tortuga_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "posicion_letra": "inicio",
+      "palabra": "tortuga",
+      "palabra_incompleta": "_ortuga",
+      "imagen": "tortuga.png",
+      "pregunta": "¿Qué letra va al principio del nombre de este animal?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["to", "t", "te"],
+      "pista": "Empieza igual que 'tren' y 'taza'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "t_taza_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "T",
+      "posicion_letra": "inicio",
+      "palabra": "taza",
+      "palabra_incompleta": "____",
+      "imagen": "taza.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "taza",
+      "variantes_validas": ["taza"],
+      "pista": "Sirve para tomar el chocolate caliente.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "t_telescopio_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "T",
+      "posicion_letra": "inicio",
+      "palabra": "telescopio",
+      "palabra_incompleta": "_elescopio",
+      "imagen": "telescopio.png",
+      "pregunta": "¿Con qué letra empieza esta palabra larga?",
+      "respuesta_esperada": "t",
+      "variantes_validas": ["te", "t"],
+      "pista": "Es la misma letra que en 'tren' y 'tortuga'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

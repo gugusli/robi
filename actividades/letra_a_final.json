@@ -1,0 +1,70 @@
+{
+  "letra": "A",
+  "actividades": [
+    {
+      "id": "a_mesa_final_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "A",
+      "posicion_letra": "final",
+      "palabra": "mesa",
+      "palabra_incompleta": "mes_",
+      "imagen": "mesa.png",
+      "pregunta": "¿Con qué letra termina esta palabra?",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["a"],
+      "pista": "Escuchá el final: 'me-saaa'. ¿Qué letra hace ese sonido?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "a_luna_final_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "A",
+      "posicion_letra": "final",
+      "palabra": "luna",
+      "palabra_incompleta": "lun_",
+      "imagen": "luna.png",
+      "pregunta": "¿Qué letra le falta al final de esta palabra?",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["a"],
+      "pista": "Escuchá el final: 'lu-naaa'. ¿Qué letra es esa?",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "a_mariposa_final_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "A",
+      "posicion_letra": "final",
+      "palabra": "mariposa",
+      "palabra_incompleta": "maripos_",
+      "imagen": "mariposa.png",
+      "pregunta": "¿Con qué letra termina 'mariposa'?",
+      "respuesta_esperada": "a",
+      "variantes_validas": ["a"],
+      "pista": "Escuchá el final: 'ma-ri-po-saaa'. ¿Cuál es esa letra?",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "a_discrimina_final_01",
+      "tipo": "discriminacion",
+      "letra_foco": "A",
+      "posicion_letra": "final",
+      "palabra": "casa",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál termina con A? Tocá el dibujo.",
+      "respuesta_esperada": "casa",
+      "variantes_validas": ["casa", "a"],
+      "pista": "Buscá el dibujo cuyo nombre termina con el sonido 'aaa'.",
+      "opciones": [
+        {"etiqueta": "casa",  "emoji": "🏠", "correcta": true},
+        {"etiqueta": "reloj", "emoji": "⏰", "correcta": false},
+        {"etiqueta": "tren",  "emoji": "🚂", "correcta": false}
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    }
+  ]
+}

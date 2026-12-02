@@ -1,0 +1,142 @@
+{
+  "letra": "K",
+  "actividades": [
+    {
+      "id": "k_kiwi_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "K",
+      "posicion_letra": "inicio",
+      "palabra": "kiwi",
+      "palabra_incompleta": "_iwi",
+      "imagen": "kiwi.png",
+      "pregunta": "¿Con qué letra empieza esta palabra?",
+      "respuesta_esperada": "k",
+      "variantes_validas": ["ki", "k", "ka"],
+      "pista": "La K hace el mismo sonido que la C de 'casa': 'k'. ¿Qué letra es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "k_koala_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "K",
+      "posicion_letra": "inicio",
+      "palabra": "koala",
+      "palabra_incompleta": "_oala",
+      "imagen": "koala.png",
+      "pregunta": "¿Qué letra le falta al principio?",
+      "respuesta_esperada": "k",
+      "variantes_validas": ["ko", "k", "ka"],
+      "pista": "La K suena igual que la C pero es otra letra. Hacés el sonido 'k'. ¿Cuál es?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "k_karate_01",
+      "tipo": "completar_palabra",
+      "letra_foco": "K",
+      "posicion_letra": "inicio",
+      "palabra": "karate",
+      "palabra_incompleta": "_arate",
+      "imagen": "karate.png",
+      "pregunta": "¿Con qué letra empieza 'karate'?",
+      "respuesta_esperada": "k",
+      "variantes_validas": ["ka", "k"],
+      "pista": "Decí despacio: 'k-arate'. ¿Cuál es la primera letra?",
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "k_discrimina_01",
+      "tipo": "discriminacion",
+      "letra_foco": "K",
+      "posicion_letra": "inicio",
+      "palabra": "kiwi",
+      "palabra_incompleta": "",
+      "imagen": "",
+      "pregunta": "¿Cuál empieza con K? Tocá el dibujo.",
+      "respuesta_esperada": "kiwi",
+      "variantes_validas": ["kiwi", "ki"],
+      "pista": "La K suena 'k'. Buscá el dibujo cuya palabra empieza con ese sonido.",
+      "opciones": [
+        {
+          "etiqueta": "kiwi",
+          "emoji": "🥝",
+          "correcta": true
+        },
+        {
+          "etiqueta": "pato",
+          "emoji": "🦆",
+          "correcta": false
+        },
+        {
+          "etiqueta": "sol",
+          "emoji": "☀️",
+          "correcta": false
+        }
+      ],
+      "grupo_objetivo": ["A", "B", "C"],
+      "dificultad": 1
+    },
+    {
+      "id": "k_kiwi_02",
+      "tipo": "silaba",
+      "letra_foco": "K",
+      "posicion_letra": "inicio",
+      "palabra": "kiwi",
+      "palabra_incompleta": "_wi",
+      "imagen": "kiwi.png",
+      "pregunta": "¿Qué sílaba empieza la palabra? Ki…",
+      "respuesta_esperada": "ki",
+      "variantes_validas": ["ki"],
+      "pista": "Decí 'k-iii-wi'. La primera parte, junta, es 'ki'.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "k_koala_02",
+      "tipo": "completar_palabra",
+      "letra_foco": "K",
+      "posicion_letra": "inicio",
+      "palabra": "koala",
+      "palabra_incompleta": "_oala",
+      "imagen": "koala.png",
+      "pregunta": "¿Qué letra va al principio de esta palabra?",
+      "respuesta_esperada": "k",
+      "variantes_validas": ["ko", "k", "ka"],
+      "pista": "Empieza igual que 'kiwi'. La K es poco común en español.",
+      "grupo_objetivo": ["A", "B"],
+      "dificultad": 2
+    },
+    {
+      "id": "k_kiwi_03",
+      "tipo": "palabra_completa",
+      "letra_foco": "K",
+      "posicion_letra": "inicio",
+      "palabra": "kiwi",
+      "palabra_incompleta": "____",
+      "imagen": "kiwi.png",
+      "pregunta": "¿Qué palabra está dibujada? Decila entera.",
+      "respuesta_esperada": "kiwi",
+      "variantes_validas": ["kiwi"],
+      "pista": "Es una fruta pequeña, peluda por afuera y verde por adentro.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    },
+    {
+      "id": "k_kayak_03",
+      "tipo": "completar_palabra",
+      "letra_foco": "K",
+      "posicion_letra": "inicio",
+      "palabra": "kayak",
+      "palabra_incompleta": "_ayak",
+      "imagen": "kayak.png",
+      "pregunta": "¿Con qué letra empieza el nombre de este bote?",
+      "respuesta_esperada": "k",
+      "variantes_validas": ["ka", "k"],
+      "pista": "Es la misma letra que en 'kiwi' y 'koala'.",
+      "grupo_objetivo": ["A"],
+      "dificultad": 3
+    }
+  ]
+}

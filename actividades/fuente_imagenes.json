@@ -1,0 +1,842 @@
+{
+  "abeja": {
+    "fuente": "ARASAAC",
+    "id": 2239,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "abeja",
+    "url": "https://arasaac.org/pictograms/2239"
+  },
+  "agua": {
+    "fuente": "ARASAAC",
+    "id": 2248,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "agua",
+    "url": "https://arasaac.org/pictograms/2248"
+  },
+  "ambulancia": {
+    "fuente": "ARASAAC",
+    "id": 2251,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "ambulancia",
+    "url": "https://arasaac.org/pictograms/2251"
+  },
+  "arbol": {
+    "fuente": "ARASAAC",
+    "id": 2256,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "arbol",
+    "url": "https://arasaac.org/pictograms/2256"
+  },
+  "avion": {
+    "fuente": "ARASAAC",
+    "id": 2264,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "avion",
+    "url": "https://arasaac.org/pictograms/2264"
+  },
+  "barco": {
+    "fuente": "ARASAAC",
+    "id": 2273,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "barco",
+    "url": "https://arasaac.org/pictograms/2273"
+  },
+  "boca": {
+    "fuente": "ARASAAC",
+    "id": 2663,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "boca",
+    "url": "https://arasaac.org/pictograms/2663"
+  },
+  "bolsa": {
+    "fuente": "ARASAAC",
+    "id": 23849,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "bolsa",
+    "url": "https://arasaac.org/pictograms/23849"
+  },
+  "bombero": {
+    "fuente": "ARASAAC",
+    "id": 2664,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "bombero",
+    "url": "https://arasaac.org/pictograms/2664"
+  },
+  "caballo": {
+    "fuente": "ARASAAC",
+    "id": 2294,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "caballo",
+    "url": "https://arasaac.org/pictograms/2294"
+  },
+  "cama": {
+    "fuente": "ARASAAC",
+    "id": 2304,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "cama",
+    "url": "https://arasaac.org/pictograms/2304"
+  },
+  "casa": {
+    "fuente": "ARASAAC",
+    "id": 2317,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "casa",
+    "url": "https://arasaac.org/pictograms/2317"
+  },
+  "cesped": {
+    "fuente": "ARASAAC",
+    "id": 11214,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "cesped",
+    "url": "https://arasaac.org/pictograms/11214"
+  },
+  "cocodrilo": {
+    "fuente": "ARASAAC",
+    "id": 2343,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "cocodrilo",
+    "url": "https://arasaac.org/pictograms/2343"
+  },
+  "conejo": {
+    "fuente": "ARASAAC",
+    "id": 2351,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "conejo",
+    "url": "https://arasaac.org/pictograms/2351"
+  },
+  "dado": {
+    "fuente": "ARASAAC",
+    "id": 2731,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "dado",
+    "url": "https://arasaac.org/pictograms/2731"
+  },
+  "dedo": {
+    "fuente": "ARASAAC",
+    "id": 2928,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "dedo",
+    "url": "https://arasaac.org/pictograms/2928"
+  },
+  "diente": {
+    "fuente": "ARASAAC",
+    "id": 10267,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "diente",
+    "url": "https://arasaac.org/pictograms/10267"
+  },
+  "dinosaurio": {
+    "fuente": "ARASAAC",
+    "id": 25058,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "dinosaurio",
+    "url": "https://arasaac.org/pictograms/25058"
+  },
+  "dulce": {
+    "fuente": "ARASAAC",
+    "id": 2686,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "dulce",
+    "url": "https://arasaac.org/pictograms/2686"
+  },
+  "elefante": {
+    "fuente": "ARASAAC",
+    "id": 2372,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "elefante",
+    "url": "https://arasaac.org/pictograms/2372"
+  },
+  "escalera": {
+    "fuente": "ARASAAC",
+    "id": 2743,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "escalera",
+    "url": "https://arasaac.org/pictograms/2743"
+  },
+  "escorpion": {
+    "fuente": "ARASAAC",
+    "id": 8564,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "escorpion",
+    "url": "https://arasaac.org/pictograms/8564"
+  },
+  "espejo": {
+    "fuente": "ARASAAC",
+    "id": 2385,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "espejo",
+    "url": "https://arasaac.org/pictograms/2385"
+  },
+  "estrella": {
+    "fuente": "ARASAAC",
+    "id": 3100,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "estrella",
+    "url": "https://arasaac.org/pictograms/3100"
+  },
+  "examen": {
+    "fuente": "ARASAAC",
+    "id": 38462,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "examen",
+    "url": "https://arasaac.org/pictograms/38462"
+  },
+  "fantasma": {
+    "fuente": "ARASAAC",
+    "id": 5469,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "fantasma",
+    "url": "https://arasaac.org/pictograms/5469"
+  },
+  "flor": {
+    "fuente": "ARASAAC",
+    "id": 3102,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "flor",
+    "url": "https://arasaac.org/pictograms/3102"
+  },
+  "foca": {
+    "fuente": "ARASAAC",
+    "id": 2397,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "foca",
+    "url": "https://arasaac.org/pictograms/2397"
+  },
+  "frutilla": {
+    "fuente": "ARASAAC",
+    "id": 2400,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "frutilla",
+    "url": "https://arasaac.org/pictograms/2400"
+  },
+  "fuego": {
+    "fuente": "ARASAAC",
+    "id": 4654,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "fuego",
+    "url": "https://arasaac.org/pictograms/4654"
+  },
+  "gallina": {
+    "fuente": "ARASAAC",
+    "id": 2403,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "gallina",
+    "url": "https://arasaac.org/pictograms/2403"
+  },
+  "gato": {
+    "fuente": "ARASAAC",
+    "id": 7114,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "gato",
+    "url": "https://arasaac.org/pictograms/7114"
+  },
+  "girasol": {
+    "fuente": "ARASAAC",
+    "id": 11274,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "girasol",
+    "url": "https://arasaac.org/pictograms/11274"
+  },
+  "globo": {
+    "fuente": "ARASAAC",
+    "id": 2407,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "globo",
+    "url": "https://arasaac.org/pictograms/2407"
+  },
+  "gorila": {
+    "fuente": "ARASAAC",
+    "id": 2410,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "gorila",
+    "url": "https://arasaac.org/pictograms/2410"
+  },
+  "helado": {
+    "fuente": "ARASAAC",
+    "id": 35209,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "helado",
+    "url": "https://arasaac.org/pictograms/35209"
+  },
+  "helicoptero": {
+    "fuente": "ARASAAC",
+    "id": 7126,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "helicoptero",
+    "url": "https://arasaac.org/pictograms/7126"
+  },
+  "hoja": {
+    "fuente": "ARASAAC",
+    "id": 5077,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "hoja",
+    "url": "https://arasaac.org/pictograms/5077"
+  },
+  "hormiga": {
+    "fuente": "ARASAAC",
+    "id": 2425,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "hormiga",
+    "url": "https://arasaac.org/pictograms/2425"
+  },
+  "huevo": {
+    "fuente": "ARASAAC",
+    "id": 38868,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "huevo",
+    "url": "https://arasaac.org/pictograms/38868"
+  },
+  "iglesia": {
+    "fuente": "ARASAAC",
+    "id": 3118,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "iglesia",
+    "url": "https://arasaac.org/pictograms/3118"
+  },
+  "iman": {
+    "fuente": "ARASAAC",
+    "id": 8138,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "iman",
+    "url": "https://arasaac.org/pictograms/8138"
+  },
+  "insecto": {
+    "fuente": "ARASAAC",
+    "id": 7134,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "insecto",
+    "url": "https://arasaac.org/pictograms/7134"
+  },
+  "instrumento": {
+    "fuente": "ARASAAC",
+    "id": 38091,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "instrumento",
+    "url": "https://arasaac.org/pictograms/38091"
+  },
+  "isla": {
+    "fuente": "ARASAAC",
+    "id": 2966,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "isla",
+    "url": "https://arasaac.org/pictograms/2966"
+  },
+  "jabon": {
+    "fuente": "ARASAAC",
+    "id": 2964,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "jabon",
+    "url": "https://arasaac.org/pictograms/2964"
+  },
+  "jardin": {
+    "fuente": "ARASAAC",
+    "id": 2434,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "jardin",
+    "url": "https://arasaac.org/pictograms/2434"
+  },
+  "jirafa": {
+    "fuente": "ARASAAC",
+    "id": 2437,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "jirafa",
+    "url": "https://arasaac.org/pictograms/2437"
+  },
+  "jugo": {
+    "fuente": "ARASAAC",
+    "id": 11461,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "jugo",
+    "url": "https://arasaac.org/pictograms/11461"
+  },
+  "karate": {
+    "fuente": "ARASAAC",
+    "id": 31246,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "karate",
+    "url": "https://arasaac.org/pictograms/31246"
+  },
+  "kayak": {
+    "fuente": "ARASAAC",
+    "id": 39669,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "kayak",
+    "url": "https://arasaac.org/pictograms/39669"
+  },
+  "kiwi": {
+    "fuente": "ARASAAC",
+    "id": 2955,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "kiwi",
+    "url": "https://arasaac.org/pictograms/2955"
+  },
+  "koala": {
+    "fuente": "ARASAAC",
+    "id": 2954,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "koala",
+    "url": "https://arasaac.org/pictograms/2954"
+  },
+  "lagartija": {
+    "fuente": "ARASAAC",
+    "id": 2950,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "lagartija",
+    "url": "https://arasaac.org/pictograms/2950"
+  },
+  "lapiz": {
+    "fuente": "ARASAAC",
+    "id": 2440,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "lapiz",
+    "url": "https://arasaac.org/pictograms/2440"
+  },
+  "leche": {
+    "fuente": "ARASAAC",
+    "id": 2445,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "leche",
+    "url": "https://arasaac.org/pictograms/2445"
+  },
+  "libro": {
+    "fuente": "ARASAAC",
+    "id": 2450,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "libro",
+    "url": "https://arasaac.org/pictograms/2450"
+  },
+  "llave": {
+    "fuente": "ARASAAC",
+    "id": 8153,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "llave",
+    "url": "https://arasaac.org/pictograms/8153"
+  },
+  "mama": {
+    "fuente": "ARASAAC",
+    "id": 2458,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "mama",
+    "url": "https://arasaac.org/pictograms/2458"
+  },
+  "mar": {
+    "fuente": "ARASAAC",
+    "id": 2925,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "mar",
+    "url": "https://arasaac.org/pictograms/2925"
+  },
+  "mariposa": {
+    "fuente": "ARASAAC",
+    "id": 26200,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "mariposa",
+    "url": "https://arasaac.org/pictograms/26200"
+  },
+  "mesa": {
+    "fuente": "ARASAAC",
+    "id": 3129,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "mesa",
+    "url": "https://arasaac.org/pictograms/3129"
+  },
+  "mono": {
+    "fuente": "ARASAAC",
+    "id": 2477,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "mono",
+    "url": "https://arasaac.org/pictograms/2477"
+  },
+  "murcielago": {
+    "fuente": "ARASAAC",
+    "id": 2903,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "murcielago",
+    "url": "https://arasaac.org/pictograms/2903"
+  },
+  "naranja": {
+    "fuente": "ARASAAC",
+    "id": 2483,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "naranja",
+    "url": "https://arasaac.org/pictograms/2483"
+  },
+  "nariz": {
+    "fuente": "ARASAAC",
+    "id": 2684,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "nariz",
+    "url": "https://arasaac.org/pictograms/2684"
+  },
+  "nave": {
+    "fuente": "ARASAAC",
+    "id": 7191,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "nave",
+    "url": "https://arasaac.org/pictograms/7191"
+  },
+  "nido": {
+    "fuente": "ARASAAC",
+    "id": 7173,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "nido",
+    "url": "https://arasaac.org/pictograms/7173"
+  },
+  "nieve": {
+    "fuente": "ARASAAC",
+    "id": 3135,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "nieve",
+    "url": "https://arasaac.org/pictograms/3135"
+  },
+  "nube": {
+    "fuente": "ARASAAC",
+    "id": 2883,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "nube",
+    "url": "https://arasaac.org/pictograms/2883"
+  },
+  "ojo": {
+    "fuente": "ARASAAC",
+    "id": 6573,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "ojo",
+    "url": "https://arasaac.org/pictograms/6573"
+  },
+  "oruga": {
+    "fuente": "ARASAAC",
+    "id": 16727,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "oruga",
+    "url": "https://arasaac.org/pictograms/16727"
+  },
+  "oso": {
+    "fuente": "ARASAAC",
+    "id": 2488,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "oso",
+    "url": "https://arasaac.org/pictograms/2488"
+  },
+  "oveja": {
+    "fuente": "ARASAAC",
+    "id": 2489,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "oveja",
+    "url": "https://arasaac.org/pictograms/2489"
+  },
+  "pato": {
+    "fuente": "ARASAAC",
+    "id": 2563,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "pato",
+    "url": "https://arasaac.org/pictograms/2563"
+  },
+  "pelota": {
+    "fuente": "ARASAAC",
+    "id": 2269,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "pelota",
+    "url": "https://arasaac.org/pictograms/2269"
+  },
+  "perro": {
+    "fuente": "ARASAAC",
+    "id": 2517,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "perro",
+    "url": "https://arasaac.org/pictograms/2517"
+  },
+  "pez": {
+    "fuente": "ARASAAC",
+    "id": 2520,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "pez",
+    "url": "https://arasaac.org/pictograms/2520"
+  },
+  "princesa": {
+    "fuente": "ARASAAC",
+    "id": 5554,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "princesa",
+    "url": "https://arasaac.org/pictograms/5554"
+  },
+  "puerta": {
+    "fuente": "ARASAAC",
+    "id": 3244,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "puerta",
+    "url": "https://arasaac.org/pictograms/3244"
+  },
+  "queso": {
+    "fuente": "ARASAAC",
+    "id": 2541,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "queso",
+    "url": "https://arasaac.org/pictograms/2541"
+  },
+  "rana": {
+    "fuente": "ARASAAC",
+    "id": 2543,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "rana",
+    "url": "https://arasaac.org/pictograms/2543"
+  },
+  "red": {
+    "fuente": "ARASAAC",
+    "id": 6205,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "red",
+    "url": "https://arasaac.org/pictograms/6205"
+  },
+  "reloj": {
+    "fuente": "ARASAAC",
+    "id": 2549,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "reloj",
+    "url": "https://arasaac.org/pictograms/2549"
+  },
+  "robot": {
+    "fuente": "ARASAAC",
+    "id": 6208,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "robot",
+    "url": "https://arasaac.org/pictograms/6208"
+  },
+  "ropa": {
+    "fuente": "ARASAAC",
+    "id": 7233,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "ropa",
+    "url": "https://arasaac.org/pictograms/7233"
+  },
+  "rueda": {
+    "fuente": "ARASAAC",
+    "id": 5566,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "rueda",
+    "url": "https://arasaac.org/pictograms/5566"
+  },
+  "sapo": {
+    "fuente": "ARASAAC",
+    "id": 3384,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "sapo",
+    "url": "https://arasaac.org/pictograms/3384"
+  },
+  "semilla": {
+    "fuente": "ARASAAC",
+    "id": 8689,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "semilla",
+    "url": "https://arasaac.org/pictograms/8689"
+  },
+  "serpiente": {
+    "fuente": "ARASAAC",
+    "id": 2568,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "serpiente",
+    "url": "https://arasaac.org/pictograms/2568"
+  },
+  "silla": {
+    "fuente": "ARASAAC",
+    "id": 3155,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "silla",
+    "url": "https://arasaac.org/pictograms/3155"
+  },
+  "sol": {
+    "fuente": "ARASAAC",
+    "id": 7252,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "sol",
+    "url": "https://arasaac.org/pictograms/7252"
+  },
+  "tambor": {
+    "fuente": "ARASAAC",
+    "id": 2578,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "tambor",
+    "url": "https://arasaac.org/pictograms/2578"
+  },
+  "taza": {
+    "fuente": "ARASAAC",
+    "id": 2582,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "taza",
+    "url": "https://arasaac.org/pictograms/2582"
+  },
+  "telescopio": {
+    "fuente": "ARASAAC",
+    "id": 15477,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "telescopio",
+    "url": "https://arasaac.org/pictograms/15477"
+  },
+  "topo": {
+    "fuente": "ARASAAC",
+    "id": 9070,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "topo",
+    "url": "https://arasaac.org/pictograms/9070"
+  },
+  "tortuga": {
+    "fuente": "ARASAAC",
+    "id": 2596,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "tortuga",
+    "url": "https://arasaac.org/pictograms/2596"
+  },
+  "tren": {
+    "fuente": "ARASAAC",
+    "id": 21399,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "tren",
+    "url": "https://arasaac.org/pictograms/21399"
+  },
+  "uniforme": {
+    "fuente": "ARASAAC",
+    "id": 3229,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "uniforme",
+    "url": "https://arasaac.org/pictograms/3229"
+  },
+  "universo": {
+    "fuente": "ARASAAC",
+    "id": 37375,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "universo",
+    "url": "https://arasaac.org/pictograms/37375"
+  },
+  "uno": {
+    "fuente": "ARASAAC",
+    "id": 2627,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "uno",
+    "url": "https://arasaac.org/pictograms/2627"
+  },
+  "urraca": {
+    "fuente": "ARASAAC",
+    "id": 4766,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "urraca",
+    "url": "https://arasaac.org/pictograms/4766"
+  },
+  "uva": {
+    "fuente": "ARASAAC",
+    "id": 34120,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "uva",
+    "url": "https://arasaac.org/pictograms/34120"
+  },
+  "vaca": {
+    "fuente": "ARASAAC",
+    "id": 2609,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "vaca",
+    "url": "https://arasaac.org/pictograms/2609"
+  },
+  "velociraptor": {
+    "fuente": "ARASAAC",
+    "id": 39827,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "velociraptor",
+    "url": "https://arasaac.org/pictograms/39827"
+  },
+  "ventana": {
+    "fuente": "ARASAAC",
+    "id": 2611,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "ventana",
+    "url": "https://arasaac.org/pictograms/2611"
+  },
+  "violin": {
+    "fuente": "ARASAAC",
+    "id": 2615,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "violin",
+    "url": "https://arasaac.org/pictograms/2615"
+  },
+  "volcan": {
+    "fuente": "ARASAAC",
+    "id": 6247,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "volcan",
+    "url": "https://arasaac.org/pictograms/6247"
+  },
+  "waffle": {
+    "fuente": "ARASAAC",
+    "id": 34227,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "waffle",
+    "url": "https://arasaac.org/pictograms/34227"
+  },
+  "wifi": {
+    "fuente": "ARASAAC",
+    "id": 35503,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "wifi",
+    "url": "https://arasaac.org/pictograms/35503"
+  },
+  "xilofono": {
+    "fuente": "ARASAAC",
+    "id": 2616,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "xilofono",
+    "url": "https://arasaac.org/pictograms/2616"
+  },
+  "yegua": {
+    "fuente": "ARASAAC",
+    "id": 9200,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "yegua",
+    "url": "https://arasaac.org/pictograms/9200"
+  },
+  "yogur": {
+    "fuente": "ARASAAC",
+    "id": 2618,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "yogur",
+    "url": "https://arasaac.org/pictograms/2618"
+  },
+  "yoyo": {
+    "fuente": "ARASAAC",
+    "id": 8734,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "yoyo",
+    "url": "https://arasaac.org/pictograms/8734"
+  },
+  "zanahoria": {
+    "fuente": "ARASAAC",
+    "id": 2619,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "zanahoria",
+    "url": "https://arasaac.org/pictograms/2619"
+  },
+  "zapato": {
+    "fuente": "ARASAAC",
+    "id": 32923,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "zapato",
+    "url": "https://arasaac.org/pictograms/32923"
+  },
+  "zorro": {
+    "fuente": "ARASAAC",
+    "id": 2623,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "zorro",
+    "url": "https://arasaac.org/pictograms/2623"
+  },
+  "ñandu": {
+    "fuente": "ARASAAC",
+    "id": 29702,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "ñandu",
+    "url": "https://arasaac.org/pictograms/29702"
+  },
+  "ñoqui": {
+    "fuente": "ARASAAC",
+    "id": 39589,
+    "licencia": "CC BY-NC-SA 4.0",
+    "termino_buscado": "ñoqui",
+    "url": "https://arasaac.org/pictograms/39589"
+  }
+}
