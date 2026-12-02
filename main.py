@@ -181,6 +181,13 @@ def _mensaje_feedback_actividad(estado, modo, respuesta_llm=None):
     return "Sigamos con la siguiente actividad."
 
 
+def _resultado_contable(entrada):
+    resultado = entrada.get("resultado", "")
+    if resultado in ("REVELADO_SILENCIO", "REVELADO_NO_SE", "REVELADO_INTENTOS"):
+        return "REVELADO"
+    return resultado
+
+
 def _aplicar_control_docente(estado, comando):
     """Aplica una selección del panel recibida mientras se espera respuesta."""
     if not isinstance(comando, dict):
@@ -200,7 +207,7 @@ def _aplicar_control_docente(estado, comando):
     ya_hechas = {
         entrada.get("actividad_id")
         for entrada in estado.historial_qa
-        if entrada.get("resultado") in ("CORRECTO", "REVELADO")
+        if _resultado_contable(entrada) in ("CORRECTO", "REVELADO")
     }
     falladas = {
         entrada.get("actividad_id")
@@ -436,7 +443,7 @@ def _actualizar_estadisticas(sesion, entrada):
         "correctas": 0, "incorrectas": 0, "reveladas": 0, "total": 0,
         "por_letra": {},
     })
-    resultado = entrada.get("resultado", "")
+    resultado = _resultado_contable(entrada)
     if resultado == "CORRECTO":
         stats["correctas"] += 1
     elif resultado == "INCORRECTO":
@@ -460,7 +467,7 @@ def _guardar_sesion_con_plan(nombre, sesion, estado, grupo):
     completadas = [
         e["actividad_id"]
         for e in estado.historial_qa
-        if e.get("resultado") in ("CORRECTO", "REVELADO") and "actividad_id" in e
+        if _resultado_contable(e) in ("CORRECTO", "REVELADO") and "actividad_id" in e
     ]
     ya_hechas = set(sesion.get("actividades_completadas", []))
     nuevas = list(ya_hechas | set(completadas))
@@ -651,13 +658,7 @@ def _ronda_pregunta(voz, estado, pregunta, max_silencios=4, max_errores_stt=3):
             errores_stt = 0   # un silencio real resetea el contador técnico
             silencios += 1
             if silencios >= max_silencios:
-                # El chico no dice nada: revelar con cariño y seguir adelante
-                _decir(
-                    voz, estado,
-                    f"Mirá, la letra es la {estado.obtener_respuesta_correcta()}. "
-                    f"En la próxima la sabés con seguridad."
-                )
-                estado.evaluar_respuesta(estado.obtener_respuesta_correcta())
+                estado.registrar_revelacion("silencio")
                 return
             if silencios >= 2:
                 _decir(voz, estado, f"Mirá bien el dibujo. {estado.obtener_pista()}")
@@ -671,13 +672,7 @@ def _ronda_pregunta(voz, estado, pregunta, max_silencios=4, max_errores_stt=3):
         if frase == "no_se":
             no_se += 1
             if no_se >= 3:
-                # Demasiadas "no sé": revelar suavemente y avanzar
-                _decir(
-                    voz, estado,
-                    f"¡No pasa nada! La letra es la {estado.obtener_respuesta_correcta()}. "
-                    f"La próxima la sabés seguro."
-                )
-                estado.evaluar_respuesta(estado.obtener_respuesta_correcta())
+                estado.registrar_revelacion("no_se")
                 return
             _decir(voz, estado, f"¡No pasa nada! Te doy una pista: {estado.obtener_pista()}")
             continue
@@ -734,6 +729,12 @@ def main():
         _ejecutar_sesion(voz, args, cfg)
 
 
+def _normalizar_nombre_sesion(nombre):
+    if not isinstance(nombre, str):
+        return ""
+    return "".join(c for c in nombre.strip() if c.isalpha() or c == " ")[:20].strip()
+
+
 def _ejecutar_sesion(voz, args, cfg):
     # Una selección que quedó pendiente al terminar la sesión anterior no
     # debe cambiar la actividad del próximo alumno.
@@ -750,9 +751,7 @@ def _ejecutar_sesion(voz, args, cfg):
             try:
                 with open(NOMBRE_PENDIENTE_PATH, "r", encoding="utf-8") as f:
                     data = json.load(f)
-                raw = (data.get("nombre") or "").strip()
-                # Sanitizar: solo letras y espacios, máximo 20 caracteres
-                nombre = "".join(c for c in raw if c.isalpha() or c == " ")[:20].strip()
+                nombre = _normalizar_nombre_sesion(data.get("nombre"))
                 if not nombre:
                     nombre = None
                 os.remove(NOMBRE_PENDIENTE_PATH)

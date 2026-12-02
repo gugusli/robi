@@ -1716,6 +1716,7 @@ body.mute-visible .opciones-discriminacion {
   <button class="bienvenida-boton" type="button" id="btn-mic-nombre" onclick="escucharNombre()" aria-label="Decir el nombre en voz alta" title="Decir el nombre en voz alta" style="flex:0 0 auto; width:auto; padding-left:24px; padding-right:24px; background:var(--robi-azul);">🎙</button>
     </div>
     <div id="aviso-microfono-nombre" class="aviso-microfono" role="status" aria-live="polite" hidden></div>
+    <div id="aviso-inicio" class="aviso-microfono" role="alert" hidden></div>
   </form>
 </div>
 
@@ -1913,10 +1914,15 @@ function firmaEstadoFinal(estado) {
 async function pollEstado() {
   if (_pollEnCurso) return;
   _pollEnCurso = true;
+  const secuenciaMute = _secuenciaMute;
   try {
     const r = await fetch('/api/estado', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    const data = await r.json();
+    const { muted = false, ...data } = await r.json();
+    if (!_cambioMutePendiente && secuenciaMute === _secuenciaMute && muted !== _muted) {
+      _muted = muted;
+      aplicarMuteUI();
+    }
     if (_controlDocentePendiente && ['ESPERANDO', 'FINALIZAR'].includes(data.modo)) {
       _controlDocentePendiente = null;
       actualizarBloqueoRespuesta();
@@ -1937,7 +1943,6 @@ async function pollEstado() {
       }
       return;
     }
-    const estadoSerializado = JSON.stringify(data);
     if (_esperandoNuevaSesion) {
       if (data.modo === 'FINALIZAR' && firmaEstadoFinal(data) === _estadoFinalAnterior) return;
       _esperandoNuevaSesion = false;
@@ -1963,6 +1968,7 @@ function render(e) {
   const clases = ['modo-' + e.modo];
   if (demoVisible) clases.push('demo-visible');
   if (modoDocente) clases.push('modo-docente');
+  if (_muted) clases.push('mute-visible');
   if (e.escuchando) clases.push('escuchando');
   if (e.escuchando && e.modo_texto) clases.push('modo-texto-activo');
   // Mantener modo-texto-activo en PREGUNTAR/AYUDAR aunque no esté escuchando aún
@@ -2195,8 +2201,11 @@ function renderZonaCentral(e) {
     case 'REVELAR': {
       // Letra foco gigante + palabra completa con la letra revelada destacada
       const cls = claseLongitud(e.palabra);
+      const imagen = e.imagen
+        ? `<img class="imagen-palabra" src="/api/imagen/${encodeURIComponent(e.imagen)}" alt="${escapeHtml(e.palabra)}" />`
+        : '';
       zona.innerHTML = `
-        <img class="imagen-palabra" src="/api/imagen/${encodeURIComponent(e.imagen)}" alt="${e.palabra}" />
+        ${imagen}
         <div class="palabra ${cls}">${palabraRevelada(e.palabra, e.palabra_incompleta)}</div>
       `;
       break;
@@ -2659,6 +2668,7 @@ function mostrarNuevaSesion() {
   actualizarBloqueoRespuesta();
   _estadoFinalAnterior = firmaEstadoFinal(estadoActual);
   nombreNino = '';
+  mostrarErrorInicio('');
   if (entrada) entrada.value = '';
   if (boton) {
     boton.textContent = '¡Empezar!';
@@ -2763,14 +2773,25 @@ function escucharNombre() {
   }
 }
 
+function mostrarErrorInicio(mensaje) {
+  const aviso = document.getElementById('aviso-inicio');
+  aviso.textContent = mensaje;
+  aviso.hidden = !mensaje;
+}
+
 async function enviarNombre(event) {
   event.preventDefault();
+  const boton = event.target.querySelector('button[type="submit"]');
+  if (boton.disabled) return;
   if (_micNombreActivo && _cancelarMicNombre) _cancelarMicNombre();
   const nombre = document.getElementById('input-nombre').value.trim();
-  if (!nombre) return;
+  if (!nombre) {
+    mostrarErrorInicio('Escribí un nombre con letras para empezar.');
+    return;
+  }
+  mostrarErrorInicio('');
   // Guardamos el nombre para personalizar mensajes posteriores (ej. FINALIZAR)
   nombreNino = nombre;
-  const boton = event.target.querySelector('button[type="submit"]');
   boton.textContent = '...';
   boton.disabled = true;
   try {
@@ -2779,14 +2800,18 @@ async function enviarNombre(event) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nombre })
     });
-    if (!r.ok) {
-      boton.textContent = '¡Empezar!';
-      boton.disabled = false;
-    }
+    if (r.ok) return;
+    const mensajes = {
+      400: 'Escribí un nombre con letras para empezar.',
+      503: 'RObi está ocupado o iniciándose. Volvé a intentar en un momento.'
+    };
+    mostrarErrorInicio(mensajes[r.status] || 'No pude iniciar la actividad. Volvé a intentar.');
   } catch (e) {
-    boton.textContent = '¡Empezar!';
-    boton.disabled = false;
+    mostrarErrorInicio('No pude conectarme con RObi. Revisá la conexión y volvé a intentar.');
   }
+  nombreNino = '';
+  boton.textContent = '¡Empezar!';
+  boton.disabled = false;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -2954,30 +2979,37 @@ window.addEventListener('resize', () => {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 let _muted = false;
+let _cambioMutePendiente = false;
+let _secuenciaMute = 0;
 
-function toggleMute() {
+async function toggleMute() {
+  if (_cambioMutePendiente) return;
+  _cambioMutePendiente = true;
+  _secuenciaMute += 1;
+  const anterior = _muted;
   _muted = !_muted;
   aplicarMuteUI();
-  // Enviar estado mudo al servidor (para que main.py lo respete si está corriendo)
-  fetch('/api/mute', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ muted: _muted })
-  }).catch(() => {});
+  try {
+    const r = await fetch('/api/mute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ muted: _muted })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    _muted = Boolean(data.muted);
+  } catch (e) {
+    _muted = anterior;
+  } finally {
+    aplicarMuteUI();
+    _secuenciaMute += 1;
+    _cambioMutePendiente = false;
+  }
 }
 
 function isMuted() { return _muted; }
 
 /* ─── Overlay "🔇 ROBI SILENCIADO" + botón mute ─────────────────────────── */
-async function sincronizarMuteInicial() {
-  try {
-    const r = await fetch('/api/mute', { cache: 'no-store' });
-    const data = await r.json();
-    _muted = !!data.muted;
-  } catch (e) { /* servidor demo sin mute persistido */ }
-  aplicarMuteUI();
-}
-
 function aplicarMuteUI() {
   const btn = document.getElementById('btn-mute');
   if (btn) {
@@ -2986,6 +3018,7 @@ function aplicarMuteUI() {
     btn.title = _muted ? 'Activar sonido' : 'Silenciar';
   }
   document.body.classList.toggle('mute-visible', _muted);
+  if (_muted) window.speechSynthesis?.cancel();
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -3175,13 +3208,13 @@ const _renderOriginal = render;
 let _ultimaFraseVozNavegador = '';
 
 function hablarEnNavegadorRemoto(e) {
-  const hostname = window.location.hostname.toLowerCase();
+  const hostname = window.location?.hostname?.toLowerCase();
   const esLocal = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname === '::1';
   const texto = (e.robi_dice || '').trim();
 
   // En la computadora que ejecuta Robi ya se reproduce el TTS del servidor.
-  // En el resto de dispositivos, el navegador habla el texto recibido por ngrok.
-  if (esLocal) return;
+  // En el resto de dispositivos, el navegador lee el texto enviado por el servidor.
+  if (!hostname || esLocal || _muted) return;
   if (!e.hablando || !texto) {
     _ultimaFraseVozNavegador = '';
     return;
@@ -3385,7 +3418,6 @@ function seleccionarAlumno(nombre) {
 // El polling ignora el estado "ESPERANDO", así que la pantalla de bienvenida
 // permanece visible hasta que main.py escriba el primer estado real.
 cargarListaAlumnos();
-sincronizarMuteInicial();
 cargarVelocidadTts();
 pollEstado();
 setInterval(pollEstado, POLL_MS);

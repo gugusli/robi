@@ -31,7 +31,10 @@ from flask import Flask, jsonify, render_template, request, Response
 
 # Reutilizamos helpers de main.py sin tocarlo.
 # main.py tiene `if __name__ == "__main__":` así que importar es seguro.
-from main import _cargar_todas_las_actividades, _filtrar_por_grupo, ESTADO_ACTUAL_PATH, NOMBRE_PENDIENTE_PATH
+from main import (
+    ESTADO_ACTUAL_PATH, NOMBRE_PENDIENTE_PATH, _cargar_todas_las_actividades,
+    _filtrar_por_grupo, _normalizar_nombre_sesion,
+)
 from estado import RobiEstado, Modo
 import config
 
@@ -141,15 +144,18 @@ def api_estado():
       2. Si no existe, devuelve {"modo": "ESPERANDO"} para que el frontend
          mantenga la pantalla de bienvenida visible.
     """
+    muted = config.esta_muteado()
     if os.path.isfile(ESTADO_ACTUAL_PATH):
         try:
             with open(ESTADO_ACTUAL_PATH, "r", encoding="utf-8") as f:
                 datos = json.load(f)
-            return jsonify(datos)
+            return jsonify({**datos, "muted": muted})
         except Exception as e:
             # Archivo corrupto o a medio escribir: caer al estado de espera.
             print(f"[Warning] No se pudo leer estado_actual.json: {e}")
 
+    if muted:
+        return jsonify({"modo": "ESPERANDO", "muted": True})
     return jsonify({"modo": "ESPERANDO"})
 
 
@@ -157,10 +163,10 @@ def api_estado():
 def api_iniciar():
     """Recibe el nombre del chico desde el formulario web y lo escribe
     en nombre_pendiente.json con escritura atómica para que main.py lo lea."""
-    data = request.get_json(force=True, silent=True) or {}
-    nombre = (data.get("nombre") or "").strip()
+    data = request.get_json(force=True, silent=True)
+    nombre = _normalizar_nombre_sesion(data.get("nombre")) if isinstance(data, dict) else ""
     if not nombre:
-        return jsonify({"error": "nombre vacío"}), 400
+        return jsonify({"error": "Escribí un nombre con letras para empezar."}), 400
     tmp_path = NOMBRE_PENDIENTE_PATH + ".tmp"
     try:
         with open(tmp_path, "w", encoding="utf-8") as f:
